@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Dreams Boutique</title>
+<meta name="claude:search" content="A multi-page luxury website for a made-to-order clothing boutique, with a home page that opens on a full-width background slideshow of gowns that slowly zoom and cross-fade behind a hand-written tagline, then two large hero photos and full-width rows that pair photos with black category panels for bridal and festive, kids and everyday wear, a collection of gold arch-framed designs in even rows, filterable by gowns, festive sets and kids' frocks, an our story page with the boutique story, signature work and a workroom gallery that fade in as you scroll, a custom orders page with an enquiry form that writes a WhatsApp message, and a contact page, with delivery and stitching of customers' own material. Light ivory and champagne with gold detailing, the boutique's black round logo and elegant serif headings. Similar to a couture boutique website or bridal lookbook.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a premium bridal and couture boutique, hushed and polished
+   IDEA the boutique's lit showroom: ivory arches, gold stands, the black round sign, framed like a jewellery case
+   PICTURE a full-bleed showroom photograph behind the home page; each inner page opens under the same photo, veiled
+   COLOUR pearl ivory ground, champagne panels, near-black ink, foil gold for frames, rules and plinths; light only
+   TYPE Cormorant Garamond for display, Jost light for text, Pinyon Script inside the logo and motto
+   LAYOUT five pages on one hash route (home, collection, about, custom-orders, contact); phones stack, collection in two columns */
+:root{color-scheme:light;--bg:#fbf8f3;--ink:#1b1613;--mute:#6f645c;--soft:#f3ebdf;--card:#fffdf9;--line:#e6d9c5;--gold:#a8844c;--foil:linear-gradient(135deg,#8c6a35 0%,#e2c58b 38%,#a98446 62%,#f0dca9 100%);--black:#15110f}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.65 Jost,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(36px,4.4vw,52px)}
+p{margin:0}img{max-width:100%;display:block}a{color:inherit}b,strong{font-weight:500}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 28px;border-radius:2px;background:var(--black);color:#f7efe2;text-decoration:none;font:400 15px/1 Jost,sans-serif;letter-spacing:.04em;border:1px solid var(--black);box-shadow:inset 0 0 0 3px var(--black),inset 0 0 0 4px #b8965a;cursor:pointer;transition:background .25s}
+.btn:hover{background:#2a221d}
+.ghost{background:transparent;color:var(--ink);border-color:var(--gold);box-shadow:none}.ghost:hover{background:var(--soft)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.orn{display:block;width:150px;height:14px;margin:20px 0}
+.view[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="foil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8c6a35"/><stop offset=".4" stop-color="#e8cf98"/><stop offset=".65" stop-color="#a98446"/><stop offset="1" stop-color="#f0dca9"/></linearGradient></defs>
+  <symbol id="orn" viewBox="0 0 150 14"><path d="M0 7H62M88 7H150" stroke="#b8965a" stroke-width="1"/><path d="M75 1L81 7L75 13L69 7Z" fill="none" stroke="#b8965a" stroke-width="1.2"/><circle cx="75" cy="7" r="1.6" fill="#a98446"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 32 32"><path d="M5 7h22v14H13l-6 5v-5H5z"/><path d="M10 12h12M10 16h8"/></symbol>
+  <symbol id="i-tape" viewBox="0 0 32 32"><rect x="4" y="11" width="24" height="10" rx="2"/><path d="M9 11v4M13 11v3M17 11v4M21 11v3M25 11v4"/></symbol>
+  <symbol id="i-fabric" viewBox="0 0 32 32"><path d="M6 6h14l6 6v14H6z"/><path d="M20 6v6h6"/><circle cx="12" cy="17" r="2"/><circle cx="19" cy="21" r="2"/><circle cx="13" cy="24" r="1.2"/></symbol>
+  <symbol id="i-needle" viewBox="0 0 32 32"><path d="M24 5 9 25"/><circle cx="24.5" cy="5.5" r="1.6"/><path d="M8 26c-3 1-4-2-2-4s6-1 8-4 1-7 5-8"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 19z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9c-1.2-.5-2.2-1.5-2.7-2.7l.9-1-1-2z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3h3l1.5 5-2 1.5a11 11 0 0 0 6 6l1.5-2 5 1.5v3a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3v3h-7z"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/></symbol>
+  <symbol id="i-thread" viewBox="0 0 24 24"><rect x="7" y="3.5" width="10" height="3" rx="1"/><rect x="7" y="17.5" width="10" height="3" rx="1"/><path d="M8.5 6.5h7v11h-7z"/><path d="M8.5 9.5l7 2M8.5 12.5l7 2"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5.5-5 4 3.5 2.5-2 4 3.5"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+</svg>
+
+<style>
+.top{background:var(--soft);border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding:8px max(5vw,16px)}
+.top a{text-decoration:none;color:var(--ink);white-space:nowrap}
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,#fff 94%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:2px 24px;padding:10px max(5vw,16px) 2px}
+.links{grid-column:1/-1;grid-row:2;display:flex;flex-wrap:nowrap;justify-content:center;gap:0 40px;white-space:nowrap}
+.links a{text-decoration:none;color:var(--ink);font-size:15px;letter-spacing:.03em;padding:10px 0;border-bottom:1px solid transparent}
+.links a:hover{border-color:var(--gold)}
+.links a[aria-current=page]{border-bottom:2px solid var(--gold)}
+.dd{position:relative;display:flex}
+.ddb{all:unset;cursor:pointer;color:var(--ink);font-size:15px;letter-spacing:.03em;padding:10px 0;border-bottom:1px solid transparent;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.ddb:hover{border-color:var(--gold)}
+.ddb:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.ddb[aria-current=page]{border-bottom:2px solid var(--gold)}
+.ddb svg{width:10px;height:10px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.dd.open .ddb svg{transform:rotate(180deg)}
+.ddm{position:absolute;left:50%;top:100%;min-width:230px;transform:translate(-50%,10px);background:var(--card);border:1px solid var(--gold);box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px var(--line),0 26px 44px -26px rgba(60,40,15,.5);padding:10px;display:grid;opacity:0;visibility:hidden;transition:opacity .22s,transform .22s,visibility .22s;z-index:40}
+.dd.open .ddm{opacity:1;visibility:visible;transform:translate(-50%,2px)}
+@media(hover:hover){.dd:hover .ddm{opacity:1;visibility:visible;transform:translate(-50%,2px)}.dd:hover .ddb svg{transform:rotate(180deg)}}
+.links .ddm a{padding:11px 16px;border:0;font-size:15px;color:var(--ink);white-space:nowrap}
+.links .ddm a:hover{background:var(--soft);color:var(--gold)}
+.links .ddm a.all{border-top:1px solid var(--line);margin-top:4px;color:var(--gold)}
+@media(max-width:640px){.ddb{font-size:14px;letter-spacing:0;gap:5px}.ddm{left:0;transform:translateY(10px)}.dd.open .ddm{transform:translateY(2px)}}
+.brand{grid-column:2;grid-row:1;display:flex;justify-content:center;text-decoration:none}
+.brand .wm{height:52px;width:auto;display:block}
+.icons{grid-column:3;grid-row:1;justify-self:end;display:flex;gap:4px}
+.icons a{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--ink)}
+.icons a:hover{background:var(--soft)}
+.icons svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:640px){.brand .wm{height:42px}.links{justify-content:space-between;gap:0 8px}.links a{font-size:14px;letter-spacing:0}.icons .opt{display:none}.top .wrap{justify-content:center}.top .hide{display:none}}
+@media(max-width:350px){.links a{font-size:13px}}
+</style>
+<div class="top"><div class="wrap"><span class="hide">Churidar materials, customised stitching, gift hampers · Delivery available</span><span>WhatsApp <a href="https://wa.me/971547170476">+971 54 717 0476</a><span class="hide"> · <a href="mailto:fashiondreams.edk@gmail.com">fashiondreams.edk@gmail.com</a></span></span></div></div>
+<header class="nav">
+  <div class="wrap">
+    <nav class="links" aria-label="Pages">
+      <div class="dd" id="dd">
+        <button class="ddb" type="button" aria-expanded="false" aria-controls="ddm">Our collection<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></button>
+        <div class="ddm" id="ddm">
+          <a href="#collection" data-filter="gowns">Gowns</a>
+          <a href="#collection" data-filter="bridal">Bridal and festive</a>
+          <a href="#collection" data-filter="kids">Kids</a>
+          <a href="#collection" data-filter="mom">Mom and mini</a>
+          <a href="#collection" data-filter="everyday">Everyday</a>
+          <a class="all" href="#collection" data-filter="all">View all designs</a>
+        </div>
+      </div>
+      <a href="#about">Our story</a>
+      <a href="#custom-orders">Custom orders</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="brand" href="#home" aria-label="Dreams Boutique home"><img class="wm" src="img/wordmark.svg" alt="Dreams Boutique" width="190" height="52"></a>
+    <div class="icons">
+      <a href="https://wa.me/971547170476" aria-label="WhatsApp Dreams Boutique"><svg><use href="#i-wa"/></svg></a>
+      <a class="opt" href="tel:+919656572011" aria-label="Call Dreams Boutique"><svg><use href="#i-phone"/></svg></a>
+      <a href="https://www.instagram.com/dreams__botique/" aria-label="Dreams Boutique on Instagram"><svg><use href="#i-ig"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<style>
+.hero-in{max-width:1240px;width:100%;margin-inline:auto}
+.hero-in>*{max-width:560px}
+.hero h1{font-size:clamp(42px,5.4vw,70px)}
+.hero p,.ph p{color:#5c5249}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.marks{list-style:none;padding:0;margin:36px 0 0;display:flex;flex-wrap:wrap;gap:8px 26px;font-size:15px}
+.marks li{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.marks li::before,.dl li::before{content:"";width:7px;height:7px;flex:none;background:var(--foil);transform:rotate(45deg)}
+.ph{padding:clamp(48px,6vw,88px) max(5vw,16px) clamp(16px,3vw,40px);background:var(--bg)}
+.ph h1{font-size:clamp(44px,5.6vw,72px)}
+.ph .hero-in>*{max-width:620px}
+</style>
+<style>
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:16px 48px;margin-bottom:32px}
+.head p{color:var(--mute);max-width:470px;justify-self:end}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 28px;margin-bottom:40px;border-bottom:1px solid var(--line)}
+.tabs button{font:400 16px Jost,sans-serif;letter-spacing:.03em;min-height:46px;padding:0;margin-bottom:-1px;border:0;border-bottom:1px solid transparent;background:none;color:var(--mute);cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-pressed=true]{color:var(--ink);border-bottom:2px solid var(--gold)}
+.arch{display:block;padding:6px;border:1px solid var(--gold);border-radius:999px 999px 3px 3px;background:var(--card)}
+.arch img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 35%;border-radius:999px 999px 1px 1px;background:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:44px 26px}
+.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{all:unset;display:block;cursor:pointer}
+.card .arch{transition:transform .4s,box-shadow .4s}
+.card:hover .arch{transform:translateY(-5px);box-shadow:0 22px 32px -22px rgba(80,55,20,.55)}
+.card:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+.card .t{display:block;font:500 24px/1.1 "Cormorant Garamond",Georgia,serif;margin:18px 0 6px}
+.card .d{display:block;color:var(--mute);font-size:15px;line-height:1.55}
+.tag{display:inline-block;margin-top:10px;font-size:14px;color:var(--gold);letter-spacing:.03em}
+.more{display:flex;justify-content:flex-start;margin-top:44px}
+@media(max-width:900px){.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.head{grid-template-columns:1fr}.head p{justify-self:start}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 12px}.card .t{font-size:20px}.card .d{font-size:14px}.arch{padding:4px}.tabs{gap:2px 18px}}
+</style>
+<style>
+.soft{background:var(--soft);border-block:1px solid var(--line)}
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.pic{position:relative;padding:0 18px 18px 0}
+.pic::before{content:"";position:absolute;inset:18px 0 0 18px;border:1px solid var(--gold);border-radius:999px 999px 3px 3px}
+.pic .arch{position:relative}
+.pic img{aspect-ratio:4/4.7}
+.lead{color:var(--mute);margin-bottom:22px}
+.spec{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.spec li{padding:15px 0 15px 22px;border-top:1px solid var(--line);position:relative}
+.spec li::before{content:"";position:absolute;left:2px;top:23px;width:7px;height:7px;background:var(--foil);transform:rotate(45deg)}
+.spec b{display:block;font:500 21px/1.2 "Cormorant Garamond",serif}
+.spec span{color:var(--mute);font-size:15px}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;position:relative}
+.steps::before{content:"";position:absolute;left:40px;right:calc((100% - 84px)/4 - 40px);top:40px;height:1px;background:var(--foil);opacity:.7}
+.ico{width:80px;height:80px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--gold);box-shadow:inset 0 0 0 5px var(--bg),inset 0 0 0 6px var(--line);margin-bottom:22px;position:relative}
+.ico svg{width:34px;height:34px;stroke:var(--gold);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.steps h3{font-size:26px;margin-bottom:8px}
+.steps p{color:var(--mute);font-size:16px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}.steps::before{display:none}}
+@media(max-width:780px){.split{grid-template-columns:1fr}.pic{max-width:420px;margin-inline:auto;width:100%}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}.steps li{display:grid;grid-template-columns:80px minmax(0,1fr);gap:0 18px}.ico{grid-row:span 2;margin:0}}
+@media(max-width:480px){.spec{grid-template-columns:1fr}}
+</style>
+<style>
+.visit{background:linear-gradient(var(--soft),#efe4d3);border-top:1px solid var(--line)}
+.visit .split{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.sign{width:min(100%,330px);aspect-ratio:1;margin-inline:auto;border-radius:50%;box-shadow:0 0 0 10px #fffdf9,0 0 0 11px var(--gold),0 30px 60px -20px rgba(90,60,20,.45),0 0 90px 14px rgba(226,197,139,.45)}
+.sign img{width:100%;height:100%;display:block}
+.motto{font:38px/1.2 "Pinyon Script",cursive;color:var(--gold);margin:10px 0 26px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin-bottom:30px}
+.facts p{padding:14px 0;border-top:1px solid #dccbb0}
+.facts span{display:block;color:var(--mute);font-size:14px;letter-spacing:.03em}
+.facts b{font:500 23px/1.25 "Cormorant Garamond",serif}
+.num{text-decoration:none;white-space:nowrap;border-bottom:1px solid var(--gold)}
+.num:hover{color:var(--gold)}
+.facts .wide{grid-column:1/-1}
+.num.em{white-space:normal}
+@media(max-width:760px){.visit .split{grid-template-columns:1fr}.sign{width:230px}}
+@media(max-width:440px){.facts{grid-template-columns:1fr}}
+</style>
+
+<main>
+<!-- HOME -->
+<div class="view" data-view="home">
+  <style>
+  .duo{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 max(5vw,16px);max-width:1400px}
+  .duo img{width:100%;height:min(82svh,760px);object-fit:cover;object-position:50% 30%}
+  .duo-in{position:absolute;left:50%;bottom:clamp(28px,6vw,72px);transform:translateX(-50%);text-align:center;width:max-content;max-width:90%}
+  .duo-in h2{font:500 clamp(40px,6vw,84px)/1 "Cormorant Garamond",serif;color:#fff;text-shadow:0 2px 24px rgba(30,15,10,.45);letter-spacing:.01em}
+  .pill{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 26px;margin-top:18px;border-radius:2px;background:#d77fa1;color:#fff;text-decoration:none;font:500 14px/1 Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;transition:background .25s}
+  .pill:hover{background:#c46a8e}
+  .intro{text-align:center;max-width:760px;margin:0 auto;padding:clamp(36px,5vw,64px) max(5vw,16px)}
+  .intro p{color:var(--mute)}
+  .intro .orn{margin:0 auto 18px}
+  .intro .say{font:500 clamp(22px,2.4vw,30px)/1.35 "Cormorant Garamond",serif;color:var(--ink)}
+  .rows{margin:clamp(40px,6vw,80px) max(5vw,16px) clamp(48px,7vw,96px);max-width:1400px}
+  .cat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"a p b" "c p d"}
+  .cat .ti{all:unset;display:block;overflow:hidden;cursor:pointer;position:relative}
+  .cat .ti img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;transition:transform .7s}
+  .cat .ti:hover img{transform:scale(1.04)}
+  .cat .ti:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
+  .cat .ti:nth-of-type(1){grid-area:a}.cat .ti:nth-of-type(2){grid-area:b}.cat .ti:nth-of-type(3){grid-area:c}.cat .ti:nth-of-type(4){grid-area:d}
+  .panel{grid-area:p;background:#15110f;color:#f7efe2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 20px}
+  .panel h2{font:600 clamp(30px,3.4vw,48px)/1.05 "Cormorant Garamond",serif;text-transform:uppercase;letter-spacing:.06em;color:#fff}
+  .panel p{color:#cbbfae;font-size:15px;max-width:260px;margin-top:12px}
+  .panel .orn{margin:16px auto 0}
+  .cat+.cat .panel{box-shadow:inset 0 1px 0 rgba(216,179,108,.45)}
+  @media(max-width:700px){.duo{grid-template-columns:1fr 1fr}.duo img{height:auto;aspect-ratio:3/4.4}.cat{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"p p" "a b" "c d"}.panel{padding:30px 16px}}
+  </style>
+  <style>
+  .ban{position:relative;overflow:hidden;min-height:min(80svh,720px);display:flex;align-items:center;background:var(--bg);border-bottom:1px solid var(--line);touch-action:pan-y}
+  .slides{position:absolute;inset:0}
+  .sld{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.4s ease}
+  .sld.on{opacity:1}
+  .sld img{width:100%;height:100%;object-fit:cover;object-position:72% center;transform:scale(1.1);transition:transform 7.5s cubic-bezier(.2,.6,.3,1)}
+  .sld.on img{transform:scale(1)}
+  .sld figcaption{position:absolute;left:calc(max(5vw,16px) + 252px);bottom:30px;z-index:1;background:rgba(255,253,249,.92);border:1px solid var(--line);padding:7px 14px;font-size:14px;letter-spacing:.03em;color:var(--ink)}
+  .veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(251,248,243,.86) 0%,rgba(251,248,243,.66) 34%,rgba(251,248,243,.1) 58%,rgba(251,248,243,0) 70%)}
+  .ban .wrap{position:relative;width:100%;padding:clamp(48px,7vw,96px) max(5vw,16px) clamp(80px,9vw,120px)}
+  .btext{max-width:560px}
+  .script{font:clamp(30px,3.2vw,44px)/1.25 "Pinyon Script",cursive;color:var(--gold);display:inline-block;padding-right:.2em;animation:write 2.2s .2s cubic-bezier(.6,.1,.3,1) both}
+  .btext h1{font-size:clamp(40px,4.8vw,64px);margin-top:8px;animation:up .9s .9s both;text-shadow:0 1px 18px rgba(255,250,240,.7)}
+  .btext p{color:#5c5249;margin-top:18px;animation:up .9s 1.2s both}
+  .btext .cta{animation:up .9s 1.5s both}
+  .dots{position:absolute;left:max(5vw,16px);bottom:22px;display:flex;gap:4px;z-index:2}
+  .dots button{width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+  .dots i{display:block;width:34px;height:2px;background:rgba(27,22,19,.18);position:relative;overflow:hidden}
+  .dots i::after{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left}
+  .dots .on i::after{animation:prog var(--dur,6s) linear forwards}
+  .dots .done i::after{transform:scaleX(1)}
+  @keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  @keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @keyframes prog{to{transform:scaleX(1)}}
+  @media(max-width:820px){.ban{align-items:flex-start;min-height:min(96svh,860px)}.ban .wrap{padding:40px max(5vw,16px) 150px}.sld img{object-position:79% center}.veil{background:linear-gradient(180deg,rgba(251,248,243,.9) 0%,rgba(251,248,243,.74) 48%,rgba(251,248,243,.12) 82%,rgba(251,248,243,0) 100%)}.sld figcaption{left:max(5vw,16px);bottom:60px;font-size:13px}.dots{bottom:10px}}
+  </style>
+  <section class="ban" aria-roledescription="carousel" aria-label="Dreams Boutique showcase">
+    <div class="slides" id="slides">
+      <figure class="sld on"><img src="img/slide-plum-pearl.jpg" alt="Plum mermaid gown with a pearl collar in the boutique"><figcaption>Plum pearl collar gown</figcaption></figure>
+      <figure class="sld"><img src="img/slide-mom-mini.jpg" alt="Gold mom and mini set in the boutique" loading="lazy"><figcaption>Gold mom and mini set</figcaption></figure>
+      <figure class="sld"><img src="img/slide-purple-cape.jpg" alt="Purple cape gown in the boutique" loading="lazy"><figcaption>Purple Dreams cape gown</figcaption></figure>
+      <figure class="sld"><img src="img/slide-champagne-frock.jpg" alt="Champagne caped frock in the boutique" loading="lazy"><figcaption>Champagne caped frock</figcaption></figure>
+      <figure class="sld"><img src="img/slide-maroon-cape.jpg" alt="Maroon cape gown in the boutique" loading="lazy"><figcaption>Maroon cape gown</figcaption></figure>
+      <figure class="sld"><img src="img/slide-rose-gown.jpg" alt="Rose pink embroidered gown in the boutique" loading="lazy"><figcaption>Rose pink embroidered gown</figcaption></figure>
+    </div>
+    <div class="veil"></div>
+    <div class="wrap">
+      <div class="btext">
+        <span class="script">where dreams become reality</span>
+        <h1>Gowns, festive sets and little frocks, stitched to your measure</h1>
+        <div class="cta"><a class="btn" href="https://wa.me/971547170476?text=Hi%20Dreams%20Boutique%2C%20I%27d%20like%20to%20order%20a%20customised%20outfit.">Order on WhatsApp</a><a class="btn ghost" href="#collection">View the collection</a></div>
+      </div>
+    </div>
+    <div class="dots" id="dots" role="group" aria-label="Choose a slide"></div>
+  </section>
+  <section class="intro rv">
+    <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+    <p class="say">Custom stitching from Burj, Trikaripur, along with churidar materials and gift hampers. Choose a design, pick your colours and send us a message.</p>
+  </section>
+  <section class="duo">
+    <img src="img/pink-pearl-gown.jpg" alt="Pink pearl-work peplum gown, front and back">
+    <img src="img/emerald-cape-gown.jpg" alt="Emerald velvet gown with an embroidered cape">
+    <div class="duo-in"><h2>The Festive Edit</h2><a class="pill" href="#collection" data-filter="bridal">Shop now</a></div>
+  </section>
+  <div class="rows" id="rows"></div>
+  <style>
+  .svc2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .sv{display:flex;gap:22px;align-items:flex-start;padding:clamp(24px,3vw,40px);background:var(--card);border:1px solid var(--gold);box-shadow:inset 0 0 0 6px var(--card),inset 0 0 0 7px var(--line)}
+  .sv .ico{flex:none;margin:0;width:72px;height:72px}
+  .sv h3{font-size:clamp(26px,2.6vw,34px);margin-bottom:8px}
+  .sv p{color:var(--mute)}
+  .lnk{display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:44px;text-decoration:none;color:var(--ink);letter-spacing:.03em;border-bottom:1px solid var(--gold)}
+  .lnk::after{content:"→";color:var(--gold)}
+  .lnk:hover{color:var(--gold)}
+  @media(max-width:760px){.svc2{grid-template-columns:1fr}}
+  @media(max-width:440px){.sv{flex-direction:column;gap:14px}}
+  </style>
+  <section class="band">
+    <div class="wrap svc2">
+      <div class="sv rv"><div class="ico"><svg viewBox="0 0 24 24"><use href="#i-thread"/></svg></div><div><h3>Your material, our stitching</h3><p>Have your own fabric? Drop it at the boutique or send it to us by courier, and we'll stitch it to your measure.</p><a class="lnk" href="#custom-orders">How it works</a></div></div>
+      <div class="sv rv" style="--d:.12s"><div class="ico"><svg viewBox="0 0 24 24"><use href="#i-truck"/></svg></div><div><h3>Delivery available</h3><p>Prefer not to visit? We can deliver your finished outfit. Ask us about delivery to your location.</p><a class="lnk" href="https://wa.me/971547170476?text=Hi%20Dreams%20Boutique%2C%20I%27d%20like%20to%20know%20about%20delivery%20to%20my%20location.">Ask about delivery</a></div></div>
+    </div>
+  </section>
+  <section class="band soft">
+    <div class="wrap split">
+      <div class="pic"><div class="arch"><img src="img/gold-leaf-handwork.jpg" alt="Gold bead and stone leaf handwork on navy satin"></div></div>
+      <div>
+        <h2>The house of materials</h2>
+        <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+        <p class="lead">A boutique in Burj, Trikaripur where every outfit is customised piece by piece, from pearl and stone work to gold handwork, lace and tulle.</p>
+        <ul class="spec">
+          <li><b>Pearl and stone work</b><span>Beaded bodices and tassel trims</span></li>
+          <li><b>Gold handwork</b><span>Leaf motifs, sequins and borders</span></li>
+          <li><b>Mom and mini sets</b><span>Matching outfits for two</span></li>
+          <li><b>Kids and baby frocks</b><span>With bonnets, booties and belts</span></li>
+        </ul>
+        <div class="cta"><a class="btn ghost" href="#about">Read our story</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="head"><h2>Your outfit, in four steps</h2><p>From a message to a finished piece, made to order for kids, brides, engagements and every special occasion.</p></div>
+      <ol class="steps">
+        <li><div class="ico"><svg><use href="#i-chat"/></svg></div><h3>Send a message</h3><p>Share a design, a reference photo or the occasion.</p></li>
+        <li><div class="ico"><svg><use href="#i-tape"/></svg></div><h3>Share the size</h3><p>The age or the measurements, for the right fit.</p></li>
+        <li><div class="ico"><svg><use href="#i-fabric"/></svg></div><h3>Pick materials</h3><p>Shade, fabric and the handwork you love.</p></li>
+        <li><div class="ico"><svg><use href="#i-needle"/></svg></div><h3>We stitch it</h3><p>Made to order at the boutique, just for you.</p></li>
+      </ol>
+      <div class="more"><a class="btn" href="#custom-orders">Start a custom order</a></div>
+    </div>
+  </section>
+  <section class="band visit">
+    <div class="wrap split">
+      <div class="sign"><img src="img/logo.png" alt="Dreams Boutique logo" width="330" height="330"></div>
+      <div>
+        <h2>Visit Dreams Boutique</h2>
+        <p class="motto">where dreams become reality</p>
+        <div class="facts">
+          <p><span>WhatsApp</span><b><a class="num" href="https://wa.me/971547170476">+971 54 717 0476</a></b></p>
+          <p><span>Phone</span><b><a class="num" href="tel:+919656572011">+91 96565 72011</a></b></p>
+          <p class="wide"><span>Boutique</span><b><a class="num" href="https://maps.app.goo.gl/VRfwNBhCTUqPzPJJ8">Burj, Trikaripur, Kerala 671310</a></b></p>
+          <p class="wide"><span>Email</span><b><a class="num em" href="mailto:fashiondreams.edk@gmail.com">fashiondreams.edk@<wbr>gmail.com</a></b></p>
+        </div>
+        <div class="cta"><a class="btn" href="#contact">All contact details</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- COLLECTION -->
+<style>
+.ctitle{font-size:clamp(40px,5vw,64px)}
+.ctitle+.orn{margin:18px 0 30px}
+.show{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:52px clamp(16px,2vw,28px)}
+.pc{all:unset;display:block;cursor:pointer}
+.pc .fr{display:block;padding:7px;border:1px solid var(--gold);background:var(--card);border-radius:999px 999px 3px 3px;transition:box-shadow .5s,transform .5s}
+.pc .in{display:block;overflow:hidden;border-radius:999px 999px 2px 2px}
+.pc img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.pc:hover .fr{box-shadow:0 26px 40px -26px rgba(90,60,20,.6);transform:translateY(-4px)}
+.pc:hover img{transform:scale(1.06)}
+.pc:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+.pc .t{display:block;font:500 25px/1.1 "Cormorant Garamond",serif;margin:18px 0 5px;text-align:center}
+.pc .c{display:block;color:var(--gold);font-size:14px;letter-spacing:.04em;text-align:center}
+.empty{color:var(--mute)}
+@media(max-width:820px){.show{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 12px}.pc .t{font-size:20px}.pc .fr{padding:5px}}
+</style>
+<div class="view" data-view="collection" hidden>
+  <section class="band">
+    <div class="wrap">
+      <h1 class="ctitle">Our collection</h1>
+      <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+      <div class="tabs" role="group" aria-label="Filter the collection" id="chips"></div>
+      <div class="show" id="grid"></div>
+    </div>
+  </section>
+  <section class="band soft"><div class="wrap head" style="margin:0">
+    <h2>Seen something you love?</h2>
+    <div style="justify-self:end"><p style="color:var(--mute);margin-bottom:20px">Send us the design and we'll share the price and details on WhatsApp.</p><a class="btn" href="https://wa.me/971547170476?text=Hi%20Dreams%20Boutique%2C%20I%27d%20like%20to%20order%20a%20design%20from%20your%20collection.">Ask on WhatsApp</a></div>
+  </div></section>
+</div>
+
+<!-- OUR STORY -->
+<style>
+.ast{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:center}
+.frame{position:relative;padding:0 18px 18px 0}
+.frame::before{content:"";position:absolute;inset:18px 0 0 18px;border:1px solid var(--gold);border-radius:999px 999px 3px 3px}
+.frame .arch{position:relative}
+.frame .in{display:block;overflow:hidden;border-radius:999px 999px 1px 1px}
+.frame img{aspect-ratio:4/5;border-radius:0;animation:kb 14s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+.story p{color:var(--mute)}
+.story p+p{margin-top:14px}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;margin-top:30px}
+.svc div{padding-top:16px;border-top:1px solid var(--gold)}
+.svc b{display:block;font:500 23px/1.15 "Cormorant Garamond",serif}
+.svc span{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 26px}
+.work .card{cursor:default}
+.work .card:hover .arch{transform:none;box-shadow:none}
+.wt{all:unset;display:block;cursor:pointer}
+.wt .fr{display:block;padding:5px;border:1px solid var(--gold);background:var(--card)}
+.wt .in{display:block;overflow:hidden}
+.wt img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .7s}
+.wt:hover img{transform:scale(1.05)}
+.wt:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.wt .t{display:block;font:500 23px/1.15 "Cormorant Garamond",serif;margin:16px 0 4px}
+.wt .d{display:block;color:var(--mute);font-size:15px;line-height:1.5}
+.made{text-align:center}
+.made .orn{margin:18px auto}
+.made p.lead{max-width:560px;margin:0 auto}
+.occ{list-style:none;padding:0;margin:28px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:900px}
+.occ li{padding:12px 22px;border:1px solid var(--gold);background:var(--card);font:500 22px/1.1 "Cormorant Garamond",serif}
+.made .cta{justify-content:center;margin-top:34px}
+.rv{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.pre{opacity:0;transform:translateY(26px)}
+.orn.rv.pre{opacity:0;transform:scaleX(.2)}
+@media(max-width:820px){.ast{grid-template-columns:1fr}.frame{max-width:420px;width:100%;margin-inline:auto}}
+@media(max-width:700px){.trio{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 12px}.wt .t{font-size:20px}.wt .d{font-size:14px}}
+@media(max-width:520px){.svc{grid-template-columns:1fr;gap:0}.svc div{padding:14px 0}}
+</style>
+<div class="view" data-view="about" hidden>
+  <section class="ph"><div class="hero-in">
+    <h1>Our story</h1>
+    <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+    <p>The house of materials: where fabrics, colours and handwork come together into outfits made for one person and one occasion.</p>
+  </div></section>
+
+  <section class="band">
+    <div class="wrap ast">
+      <div class="frame rv"><div class="arch"><span class="in"><img src="img/blush-brocade-lehenga.jpg" alt="Blush and pista brocade lehenga set with a potli bag in the boutique"></span></div></div>
+      <div class="story">
+        <h2 class="rv">The house of materials</h2>
+        <svg class="orn rv" style="--d:.15s" aria-hidden="true"><use href="#orn"/></svg>
+        <p class="rv" style="--d:.2s">Dreams Boutique is the dream of Fousiya Sakeer: a boutique and stitching studio in Burj, Trikaripur where every outfit is customised piece by piece.</p>
+        <p class="rv" style="--d:.3s">Each piece starts with a conversation about the occasion, the shade you love and the fabric that feels right. It is then stitched to your measure and finished with handwork, from pearl and stone to lace and gold.</p>
+        <div class="svc">
+          <div class="rv" style="--d:.35s"><b>Customised stitching</b><span>Gowns, sets and frocks made to measure</span></div>
+          <div class="rv" style="--d:.45s"><b>Churidar materials</b><span>Fabrics and shades to choose from</span></div>
+          <div class="rv" style="--d:.55s"><b>Gift hampers</b><span>Packed with care for every celebration</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band soft">
+    <div class="wrap">
+      <div class="head rv"><h2>Signature work</h2><p>The finishes and styles the boutique is known for.</p></div>
+      <div class="trio work" id="work"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head rv"><h2>From the workroom</h2><p>Real pieces in progress at the boutique. Tap a photo to see it closer.</p></div>
+      <div class="trio" id="mosaic"></div>
+    </div>
+  </section>
+
+  <section class="band soft made">
+    <div class="wrap">
+      <h2 class="rv">Made for every occasion</h2>
+      <svg class="orn rv" style="--d:.1s" aria-hidden="true"><use href="#orn"/></svg>
+      <p class="lead rv" style="--d:.15s">Customised stitching for every celebration in the family.</p>
+      <ul class="occ"><li class="rv" style="--d:.2s">Kids</li><li class="rv" style="--d:.26s">Brides</li><li class="rv" style="--d:.32s">Engagements</li><li class="rv" style="--d:.38s">Weddings</li><li class="rv" style="--d:.44s">Special occasions</li><li class="rv" style="--d:.5s">Mothers and daughters</li><li class="rv" style="--d:.56s">Everyday wear</li></ul>
+      <div class="cta rv" style="--d:.6s"><a class="btn" href="#custom-orders">Start a custom order</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- CUSTOM ORDERS -->
+<style>
+.order{display:grid;grid-template-columns:1fr;gap:clamp(32px,4vw,56px)}
+.order .dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+.order form{width:100%}
+.wts{padding:0}
+.wts h2{font-size:clamp(26px,2.6vw,32px)}
+.wts .orn{width:110px;height:10px;margin:10px 0 8px}
+.wts .lead{font-size:15px;margin-bottom:6px}
+.order .wts .dl{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px;margin-top:6px}
+.wts .dl li{padding:8px 0;font-size:15px;line-height:1.45;gap:10px}
+.order{gap:clamp(22px,3vw,36px)}
+.dl{list-style:none;padding:0;margin:18px 0 0}
+.dl li{display:flex;gap:14px;align-items:baseline;padding:13px 0;border-top:1px solid var(--line)}
+.dl li::before{transform:rotate(45deg) translateY(-2px)}
+form{background:var(--card);border:1px solid var(--gold);box-shadow:inset 0 0 0 6px var(--card),inset 0 0 0 7px var(--line);padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+form h3{grid-column:1/-1;font-size:32px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.w{grid-column:1/-1}
+label{font-size:14px;color:var(--mute);letter-spacing:.02em}
+input,select,textarea{font:400 16px Jost,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+.prev{grid-column:1/-1;background:var(--soft);border-left:2px solid var(--gold);padding:14px 16px;font-size:15px;white-space:pre-wrap;color:var(--ink)}
+.send{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.send small{color:var(--mute);font-size:14px}
+.faq{max-width:860px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font:500 24px/1.2 "Cormorant Garamond",serif}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--gold);font:300 26px/1 Jost,sans-serif}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--mute);padding:0 0 20px}
+@media(max-width:980px){.order .wts .dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.order .wts .dl{grid-template-columns:1fr}}
+form [hidden]{display:none!important}
+.w{grid-column:1/-1}
+.req{color:var(--gold)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mat{border:0;margin:0;padding:0;min-width:0}
+.mat legend{font-size:14px;color:var(--mute);letter-spacing:.02em;margin-bottom:10px;padding:0}
+.mchoice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:14px;align-items:flex-start;padding:18px 20px;min-height:84px;border:1px solid var(--line);background:var(--bg);transition:border-color .2s,background .2s,box-shadow .2s}
+.mc:hover{border-color:var(--gold)}
+.mc:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.mc[aria-checked=true]{border-color:var(--gold);background:#fff8ec;box-shadow:inset 0 0 0 1px var(--gold)}
+.mc svg{flex:none;width:30px;height:30px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.mc b{display:block;font:500 22px/1.15 "Cormorant Garamond",serif}
+.mc small{display:block;color:var(--mute);font-size:14px;margin-top:3px}
+.mc .dot{flex:none;width:18px;height:18px;margin-top:4px;border-radius:50%;border:1px solid var(--gold);position:relative}
+.mc[aria-checked=true] .dot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--gold)}
+.err{color:#a3271f;font-size:14px;margin-top:8px}
+.cpanel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;padding:clamp(18px,2.4vw,28px);background:var(--soft);border:1px solid var(--gold);scroll-margin-top:150px;animation:up .5s both}
+.chead{grid-column:1/-1;display:flex;gap:16px;align-items:flex-start}
+.chead svg{flex:none;width:34px;height:34px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.chead h4,.addr h4{margin:0 0 6px;font:500 26px/1.1 "Cormorant Garamond",serif}
+.chead p{color:var(--mute);font-size:15px}
+.chead p b{color:var(--ink);font-weight:500}
+.ahost:empty{display:none}
+.addr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;padding-top:18px;border-top:1px solid #dccbb0}
+.ahost>.addr{margin-top:4px}
+#ahost-del>.addr{padding:20px;border:1px solid var(--line);background:var(--bg)}
+.addr h4,.ahint{grid-column:1/-1;margin:0}
+.ahint{color:var(--mute);font-size:15px;margin-top:-8px}
+input[aria-invalid=true],select[aria-invalid=true]{border-color:#a3271f}
+.refs .lbl{font-size:14px;color:var(--mute);letter-spacing:.02em}
+#q-ref{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.drop{display:flex;gap:16px;align-items:center;padding:18px 20px;min-height:76px;border:1px dashed var(--gold);background:var(--bg);cursor:pointer;transition:background .2s,border-color .2s}
+.drop:hover,.drop.over{background:#fff8ec;border-style:solid}
+.drop svg{flex:none;width:32px;height:32px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.drop b{display:block;font:500 21px/1.15 "Cormorant Garamond",serif}
+.drop small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.drop.full{opacity:.55;cursor:default;border-style:dashed;background:var(--bg)}
+.thumbs{display:flex;flex-wrap:wrap;gap:12px}
+.thumbs:empty{display:none}
+.th{position:relative;width:96px;height:96px;border:1px solid var(--gold);padding:3px;background:var(--card)}
+.th img{width:100%;height:100%;object-fit:cover}
+.th button{position:absolute;top:-10px;right:-10px;width:28px;height:28px;border-radius:50%;border:1px solid var(--gold);background:var(--card);color:var(--ink);font-size:16px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.th button::before{content:"";position:absolute;inset:-8px}
+.drop:has(+#q-ref:focus-visible){outline:2px solid var(--gold);outline-offset:3px}
+.refinfo{background:#fff8ec;border-left:2px solid var(--gold);padding:10px 14px;font-size:14px;color:var(--ink)}
+.refstat{font-size:14px;color:#2f6b3a}
+.refstat.warn{color:#a3271f}
+@media(max-width:620px){.mchoice{grid-template-columns:1fr}}
+@media(max-width:520px){form,.cpanel,.addr{grid-template-columns:1fr}}
+</style>
+<div class="view" data-view="custom-orders" hidden>
+  <section class="ph"><div class="hero-in">
+    <h1>Custom orders</h1>
+    <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+    <p>Customised stitching for kids, brides, engagements and every special occasion. Choose a design from the collection or bring your own idea.</p>
+  </div></section>
+  <section class="band">
+    <div class="wrap">
+      <div class="head"><h2>How it works</h2><p>Four simple steps from your first message to a finished outfit.</p></div>
+      <ol class="steps">
+        <li><div class="ico"><svg><use href="#i-chat"/></svg></div><h3>Send a message</h3><p>WhatsApp us, DM on Instagram or email us with a design from the collection, a reference photo, or the occasion you're dressing for.</p></li>
+        <li><div class="ico"><svg><use href="#i-tape"/></svg></div><h3>Share the size</h3><p>Tell us the age or the measurements, so the fit is right for little ones and adults.</p></li>
+        <li><div class="ico"><svg><use href="#i-fabric"/></svg></div><h3>Pick materials</h3><p>Choose the shade, fabric and finish: pearl, stone, lace, net or gold handwork.</p></li>
+        <li><div class="ico"><svg><use href="#i-needle"/></svg></div><h3>We stitch it for you</h3><p>Your outfit is made to order at the boutique. We share the price and details with you before stitching starts.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band soft">
+    <div class="wrap order">
+      <div class="wts">
+        <h2>What to send us</h2>
+        <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+        <p class="lead">A few details help us understand your outfit from the first message.</p>
+        <ul class="dl">
+          <li>The design you like, or a reference photo</li>
+          <li>The occasion and the date you need it by</li>
+          <li>Age for kids, or measurements for adults</li>
+          <li>Your preferred colour, fabric and handwork</li>
+          <li>Anything special: sleeves, neckline, length, matching sets</li>
+          <li>Whether you're bringing your own material, and delivery or pick up</li>
+        </ul>
+      </div>
+      <form id="enq" novalidate>
+        <h3>Order enquiry</h3>
+        <fieldset class="mat w" id="mat">
+          <legend>Material <span class="req" aria-hidden="true">*</span><span class="sr">(required)</span></legend>
+          <div class="mchoice" role="radiogroup" aria-label="Material">
+            <button type="button" class="mc" role="radio" aria-checked="false" data-mat="own"><span class="dot" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-thread"/></svg><span><b>I have my own material</b><small>Send it to us by courier and we'll stitch it</small></span></button>
+            <button type="button" class="mc" role="radio" aria-checked="false" data-mat="boutique"><span class="dot" aria-hidden="true"></span><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-fabric"/></svg><span><b>Material from the boutique</b><small>Choose from our churidar materials and fabrics</small></span></button>
+          </div>
+          <p class="err" id="e-mat" hidden>Please choose where the material comes from.</p>
+        </fieldset>
+
+        <div class="cpanel w" id="cpanel" hidden>
+          <div class="chead">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-truck"/></svg>
+            <div><h4>Courier details</h4><p>Courier your material to <b>Dreams Boutique, Burj, Trikaripur, Kerala 671310</b>. We'll share the full courier address on WhatsApp when we receive this enquiry. Add a note with your name and WhatsApp number inside the parcel.</p></div>
+          </div>
+          <div class="f"><label for="q-cs">Courier company name</label><input id="q-cs" placeholder="e.g. DTDC, India Post"></div>
+          <div class="f"><label for="q-tr">Tracking number, if sent</label><input id="q-tr" placeholder="Optional"></div>
+          <div class="f w"><label for="q-ms">What you're sending</label><input id="q-ms" placeholder="e.g. 2.5 m silk with lining, 1 dupatta"></div>
+          <div class="ahost w" id="ahost-own"></div>
+        </div>
+
+        <div class="f"><label for="q-name">Your name</label><input id="q-name" autocomplete="name"></div>
+        <div class="f"><label for="q-type">Outfit</label><select id="q-type"><option>Gown</option><option>Bridal or festive set</option><option>Kids' frock</option><option>Mom and mini set</option><option>Everyday set</option><option>Something else</option></select></div>
+        <div class="f w"><label for="q-design">Design from the collection</label><select id="q-design"><option value="">My own idea</option></select></div>
+        <div class="f w refs">
+          <span class="lbl" id="ref-l">Reference image (optional)</span>
+          <label class="drop" for="q-ref" id="drop"><svg aria-hidden="true"><use href="#i-img"/></svg><span><b>Add a reference photo</b><small id="ref-s">A design you like, a sketch or a picture of your fabric. Up to 2 photos.</small></span></label>
+          <input id="q-ref" type="file" accept="image/*" multiple aria-labelledby="ref-l">
+          <div class="thumbs" id="thumbs"></div>
+        </div>
+        <div class="f"><label for="q-occ">Occasion</label><input id="q-occ" placeholder="Wedding, birthday, engagement"></div>
+        <div class="f"><label for="q-date">Needed by</label><input id="q-date" type="date"></div>
+        <div class="f"><label for="q-size">Age or measurements</label><input id="q-size" placeholder="e.g. 5 years"></div>
+        <div class="f"><label for="q-col">Colour and fabric</label><input id="q-col" placeholder="e.g. blush pink, net"></div>
+        <div class="f w" id="f-del" hidden><label for="q-del">Delivery</label><select id="q-del"><option>Delivery to my address</option><option>Pick up from the boutique</option></select></div>
+        <div class="ahost w" id="ahost-del"></div>
+        <div class="addr" id="addr" hidden>
+          <h4 id="a-title">Return delivery address</h4>
+          <p class="ahint" id="a-hint">Where we should deliver your outfit after stitching.</p>
+          <div class="f"><label for="q-ph">Phone number <span class="req">*</span></label><input id="q-ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91"></div>
+          <div class="f"><label for="q-a1">House or building <span class="req">*</span></label><input id="q-a1" autocomplete="address-line1"></div>
+          <div class="f"><label for="q-a2">Street or area <span class="req">*</span></label><input id="q-a2" autocomplete="address-line2"></div>
+          <div class="f"><label for="q-a3">Town or city <span class="req">*</span></label><input id="q-a3" autocomplete="address-level2"></div>
+          <div class="f"><label for="q-dist">District and state</label><input id="q-dist" autocomplete="address-level1" placeholder="e.g. Kasaragod, Kerala"></div>
+          <div class="f"><label for="q-pin">PIN code <span class="req">*</span></label><input id="q-pin" inputmode="numeric" maxlength="6" autocomplete="postal-code"></div>
+          <div class="f w"><label for="q-lm">Landmark</label><input id="q-lm" placeholder="Optional"></div>
+        </div>
+        <div class="f w"><label for="q-note">Anything else</label><textarea id="q-note" placeholder="Sleeves, neckline, length, matching sets"></textarea></div>
+        <div class="prev" id="q-prev" aria-live="polite"></div>
+        <p class="err w" id="e-send" role="alert" hidden></p>
+        <div class="send"><a class="btn" id="q-send" href="https://wa.me/971547170476"><svg width="20" height="20" style="stroke:#e2c58b;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><use href="#i-wa"/></svg>Send on WhatsApp</a><small>Opens WhatsApp with this message ready to send.</small></div>
+        <p class="refinfo w" id="refinfo" hidden></p>
+        <p class="refstat w" id="refstat" role="status" hidden></p>
+      </form>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap faq">
+      <h2 style="margin-bottom:28px">Questions</h2>
+      <details><summary>Can I order a design in another colour or size?</summary><p>Yes. Every design in the collection can be stitched in your size, shade and fabric.</p></details>
+      <details><summary>How do I find out the price?</summary><p>Send us the design or your idea on WhatsApp or Instagram, and we'll share the price details with you.</p></details>
+      <details><summary>Do you stitch for kids and babies?</summary><p>Yes: frocks, gowns and twinning sets for kids, and baby frocks with matching bonnets and booties.</p></details>
+      <details><summary>Can I give my own material for stitching?</summary><p>Yes. Drop your fabric at the boutique in Burj, Trikaripur or send it to us by courier, and we'll stitch it to your measure. Message us before you courier it and we'll share the full address.</p></details>
+      <details><summary>Do you deliver?</summary><p>Yes, delivery is available. Message us with your location and we'll share the details.</p></details>
+      <details><summary>Can I bring my own design?</summary><p>Of course. Share a reference photo or describe the look, and we'll customise it with you.</p></details>
+    </div>
+  </section>
+</div>
+
+<!-- CONTACT -->
+<style>
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.way{display:flex;gap:18px;align-items:flex-start;padding:24px;background:var(--card);border:1px solid var(--line);text-decoration:none;transition:border-color .25s}
+a.way:hover{border-color:var(--gold)}
+.way svg{width:28px;height:28px;flex:none;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-top:4px}
+.way span{display:block;color:var(--mute);font-size:14px;letter-spacing:.03em}
+.way b{display:block;font:500 26px/1.2 "Cormorant Garamond",serif;white-space:nowrap}
+.way em{display:block;font-style:normal;color:var(--gold);font-size:14px;margin-top:6px}
+.way.wide{grid-column:1/-1}
+.way span.addr{color:var(--ink);font-size:15px;letter-spacing:0;margin-top:2px}
+.way b.em{white-space:normal}
+@media(max-width:620px){.ways{grid-template-columns:1fr}}
+</style>
+<div class="view" data-view="contact" hidden>
+  <section class="ph"><div class="hero-in">
+    <h1>Contact</h1>
+    <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+    <p>Orders, prices and questions: message us on WhatsApp or Instagram, call, or email. We'd love to hear about your occasion.</p>
+  </div></section>
+  <section class="band visit">
+    <div class="wrap split">
+      <div class="sign"><img src="img/logo.png" alt="Dreams Boutique logo" width="330" height="330"></div>
+      <div>
+        <h2>Dreams Boutique</h2>
+        <p class="motto">where dreams become reality</p>
+        <div class="ways">
+          <a class="way" href="https://wa.me/971547170476?text=Hi%20Dreams%20Boutique%2C%20I%27d%20like%20to%20order%20a%20customised%20outfit."><svg><use href="#i-wa"/></svg><div><span>WhatsApp</span><b>+971 54 717 0476</b><em>Chat now</em></div></a>
+          <a class="way" href="tel:+919656572011"><svg><use href="#i-phone"/></svg><div><span>Phone</span><b>+91 96565 72011</b><em>Call us</em></div></a>
+          <a class="way" href="https://www.instagram.com/dreams__botique/"><svg><use href="#i-ig"/></svg><div><span>Instagram</span><b>@dreams__botique</b><em>See new designs</em></div></a>
+          <a class="way" href="https://maps.app.goo.gl/VRfwNBhCTUqPzPJJ8"><svg><use href="#i-pin"/></svg><div><span>Boutique</span><b>Burj, Trikaripur</b><span class="addr">Kerala, PIN 671310</span><em>Open in Google Maps</em></div></a>
+          <a class="way" href="https://wa.me/971547170476?text=Hi%20Dreams%20Boutique%2C%20I%27d%20like%20to%20know%20about%20delivery%20to%20my%20location."><svg><use href="#i-truck"/></svg><div><span>Delivery</span><b>Available</b><em>Ask about your location</em></div></a>
+          <a class="way" href="#custom-orders"><svg><use href="#i-thread"/></svg><div><span>Your own material</span><b>We stitch it</b><em>Drop off or courier</em></div></a>
+          <a class="way wide" href="mailto:fashiondreams.edk@gmail.com"><svg><use href="#i-mail"/></svg><div><span>Email</span><b class="em">fashiondreams.edk@<wbr>gmail.com</b><em>Write to us</em></div></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="band"><div class="wrap head" style="margin:0">
+    <h2>Planning a custom outfit?</h2>
+    <div style="justify-self:end"><p style="color:var(--mute);margin-bottom:20px">Fill in a short enquiry and send it straight to us on WhatsApp.</p><a class="btn" href="#custom-orders">Make an enquiry</a></div>
+  </div></section>
+</div>
+</main>
+
+<style>
+footer{background:var(--soft);color:var(--mute);border-top:1px solid var(--line);font-size:15px}
+.fcols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:28px 40px;padding:48px max(5vw,16px) 28px}
+.fcols h4{margin:0 0 12px;font:500 22px/1.1 "Cormorant Garamond",serif;color:var(--ink)}
+.fcols a{display:block;width:fit-content;text-decoration:none;color:var(--ink);padding:4px 0;white-space:nowrap}
+.fcols a:hover{color:var(--gold)}
+.fb{display:flex;gap:16px;align-items:center}
+.fb img{width:64px;height:64px;flex:none}
+.fb .wm{width:auto;height:56px;margin-bottom:8px}
+.fb p{font:30px/1.1 "Pinyon Script",cursive;color:var(--gold)}
+.copy{border-top:1px solid var(--line);padding:18px max(5vw,16px) 90px;font-size:14px}
+@media(max-width:720px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}.fcols>div:first-child{grid-column:1/-1}}
+@media(max-width:520px){.fcols{grid-template-columns:1fr}}
+</style>
+<footer>
+  <div class="wrap fcols">
+    <div class="fb"><img src="img/logo-mark.png" alt="" width="64" height="64"><div><img class="wm" src="img/wordmark.svg" alt="Dreams Boutique" width="205" height="56"><p>where dreams become reality</p></div></div>
+    <div><h4>Pages</h4><a href="#home">Home</a><a href="#collection">Our collection</a><a href="#about">Our story</a><a href="#custom-orders">Custom orders</a><a href="#contact">Contact</a></div>
+    <div><h4>Get in touch</h4><a href="https://wa.me/971547170476">WhatsApp +971 54 717 0476</a><a href="tel:+919656572011">Phone +91 96565 72011</a><a href="mailto:fashiondreams.edk@gmail.com">fashiondreams.edk@gmail.com</a><a href="https://www.instagram.com/dreams__botique/">Instagram @dreams__botique</a><a href="https://maps.app.goo.gl/VRfwNBhCTUqPzPJJ8">Burj, Trikaripur, Kerala 671310</a></div>
+  </div>
+  <div class="wrap copy">© 2026 Dreams Boutique, Burj, Trikaripur</div>
+</footer>
+
+<style>
+.wa{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:8px;min-height:50px;padding:0 20px 0 16px;border-radius:999px;background:var(--black);color:#f7efe2;text-decoration:none;letter-spacing:.03em;box-shadow:inset 0 0 0 3px var(--black),inset 0 0 0 4px #b8965a,0 10px 24px -10px rgba(40,25,10,.55)}
+.wa svg{width:22px;height:22px;fill:none;stroke:#e2c58b;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(40,30,22,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}
+.lb.open{display:flex}
+.box{background:var(--card);border:1px solid var(--gold);box-shadow:inset 0 0 0 6px var(--card),inset 0 0 0 7px var(--line);max-width:920px;width:100%;max-height:calc(100% - 16px);overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);padding:10px}
+.box img{width:100%;height:100%;max-height:80vh;object-fit:contain;background:var(--soft)}
+.info{padding:22px 24px;display:flex;flex-direction:column;gap:12px}
+.info h3{font-size:34px}
+.info p{color:var(--mute)}
+.info .btn{margin-top:auto}
+.lbbar{display:flex;gap:8px;justify-content:flex-end}
+.lbbar button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.lbbar button:hover{border-color:var(--gold)}
+@media(max-width:640px){.box{grid-template-columns:1fr}.box img{max-height:54vh}.info{padding:18px 8px 8px}.info h3{font-size:28px}}
+</style>
+<a class="wa" href="https://wa.me/971547170476?text=Hi%20Dreams%20Boutique%2C%20I%27d%20like%20to%20order%20a%20customised%20outfit." aria-label="Chat with Dreams Boutique on WhatsApp"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbt">
+  <div class="box">
+    <img id="lbi" src="" alt="">
+    <div class="info">
+      <div class="lbbar"><button id="lbp" aria-label="Previous design">‹</button><button id="lbn" aria-label="Next design">›</button><button id="lbx" aria-label="Close">×</button></div>
+      <h3 id="lbt"></h3>
+      <p id="lbd"></p>
+      <span class="tag" id="lbc"></span>
+      <a class="btn" href="https://wa.me/971547170476" id="lba">Ask on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const WA='https://wa.me/971547170476?text=';
+const CATS={all:'All',gowns:'Gowns',bridal:'Bridal and festive',kids:'Kids',mom:'Mom and mini',everyday:'Everyday',work:'From the workroom'};
+const TABS=['all','gowns','bridal','kids','mom','everyday'];
+const items=[
+ ['plum-pearl-collar-gown','Plum pearl collar gown','Textured plum mermaid gown with a wide collar of hand-set pearls.',['gowns','bridal']],
+ ['pink-pearl-gown','Pink pearl peplum gown','Pearl work, a back lace-up and a peplum. Made for kids, brides, engagements and special occasions.',['gowns','bridal','kids']],
+ ['purple-cape-gown','Purple Dreams cape gown','A beaded cape with crystal drops over a soft tulle skirt.',['gowns','bridal']],
+ ['navy-floral-frock','Navy floral handwork frock','Pleated satin frock with a hand-embroidered floral yoke in pearls and stones.',['kids']],
+ ['emerald-cape-gown','Emerald cape gown','Velvet gown under a sheer embroidered cape with gold stonework.',['gowns','bridal']],
+ ['navy-sage-frock','Navy and sage frock','Gold leaf handwork on a navy bodice, finished with a sage satin hem.',['kids']],
+ ['gold-mom-mini','Gold mom and mini set','Matching handwork: a peplum lehenga for mum and a caped frock for her little one.',['mom','bridal']],
+ ['rose-jacket-set','Rose silk jacket set','An embroidered long jacket over a matching top and flared skirt.',['bridal']],
+ ['maroon-cape-gown','Maroon cape gown','A floral embroidered cape with gold fringe over a flowing net gown.',['gowns','bridal']],
+ ['champagne-caped-frock','Champagne caped frock','Embroidered cape with gold tassel drops over a full flared skirt.',['kids']],
+ ['navy-sequin-gown','Navy gown with sequin sleeves','Gold sequin panels and a lace-up back with tassels.',['gowns']],
+ ['emerald-velvet-lehenga','Ivory and emerald velvet lehenga','Embroidered ivory top over a velvet skirt with gold floral work and tassels.',['bridal']],
+ ['sage-lehenga','Sage peplum lehenga','Pearl-tasselled peplum top, textured skirt and a scalloped dupatta.',['bridal']],
+ ['grey-embroidered-set','Grey embroidered kurta set','Button-front kurta with white thread embroidery and a sheer dupatta.',['everyday']],
+ ['burgundy-baby-frock','Burgundy lace baby frock','High-low lace frock with a matching bonnet and booties.',['kids']],
+ ['plum-velvet-set','Plum velvet kurta and brocade skirt','Velvet kurta with silver embroidery, a brocade skirt and a bordered velvet dupatta.',['bridal']],
+ ['peach-anarkali','Peach anarkali with dupatta','Panelled anarkali with stone-work borders and a net dupatta.',['bridal']],
+ ['pink-gold-blouse','Pink and gold brocade blouse','Gold brocade front, pink silk sleeves and a stone-lined neckline.',['bridal']],
+ ['plum-velvet-gown','Plum velvet gown','Velvet flare with a beaded zigzag shrug and a keyhole neck.',['gowns']],
+ ['magenta-sister-frocks','Magenta sister frocks','Twinning frocks with floral handwork and pearl belts.',['kids']],
+ ['olive-brocade-blouse','Olive brocade blouse','Sweetheart neckline edged with gold lace.',['everyday']],
+ ['rose-pink-gown','Rose pink embroidered gown','Scalloped neckline and an all-over thread embroidery flare.',['gowns']],
+ ['navy-embroidered-gown','Navy embroidered gown','A gold-embroidered pointed bodice over layered net.',['gowns']],
+ ['cream-mom-me-set','Cream mom and me set','Peplum top and palazzo in cream, with lace sleeves and covered buttons.',['mom']],
+ ['blush-brocade-lehenga','Blush and pista brocade set','Panelled brocade skirt, pearl-trim top and a matching potli bag.',['bridal']],
+ ['mauve-embroidered-suit','Mauve embroidered suit','Sequin-embroidered yoke with a matching dupatta.',['everyday']],
+ ['fuchsia-draped-gown','Fuchsia draped gown','Pleated wrap bodice and a full flowing skirt.',['gowns']],
+ ['ikat-kurta-set','Ikat kurta and pant set','Ikat print with navy cuff panels and lace edging.',['everyday']]
+];
+const DETAILS=[
+ ['gold-leaf-handwork','Gold leaf handwork','Bugle beads and stones, worked leaf by leaf on navy satin.'],
+ ['zardozi-work','Zardozi on zimmichu','Raised zardozi and stone work on soft zimmichu.'],
+ ['pearl-beadwork','Pearl and bead work','Pearls, sequins and silver beads on net.'],
+ ['pearl-chinnon','Pearls on chinnon','Hand-worked pearl trims on a soft chinnon fabric.'],
+ ['bow-collar','A bow collar in the making','A satin bow collar, pinned and ready for stitching.'],
+ ['button-threadwork','Covered buttons and thread work','Fine thread embroidery beside a line of covered buttons.']
+].map(d=>[d[0],d[1],d[2],['work']]);
+const WORK=[['pink-pearl-gown','Pearl and stone work','Beaded bodices, pearl-latticed sleeves and tassel trims.'],['gold-leaf-handwork','Gold handwork','Leaf motifs, sequin panels and embroidered borders.'],['purple-cape-gown','Net, lace and tulle','Layered skirts, beaded capes and scalloped dupattas.'],['gold-mom-mini','Mom and mini sets','Matching outfits for mothers and daughters.'],['champagne-caped-frock','Kids and baby frocks','Frocks with matching bonnets, booties and belts.'],['grey-embroidered-set','Everyday sets','Kurtas, palazzos, crop tops and shrugs.']];
+const lists={};
+const CALM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RIO=(!CALM&&'IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');RIO.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -6% 0px'}):null;
+function reveal(root){if(!RIO)return;root.querySelectorAll('.rv:not([data-rv])').forEach(el=>{el.dataset.rv=1;el.classList.add('pre');RIO.observe(el)})}
+const card=(i,n,list)=>`<button class="card" type="button" data-list="${list}" data-n="${n}"><span class="arch"><img src="img/${i[0]}.jpg" alt="${i[1]}" loading="lazy"></span><span class="t">${i[1]}</span><span class="d">${i[2]}</span><span class="tag">${CATS[list.startsWith('h-')?list.slice(2):i[3][0]]}</span></button>`;
+const HOME={kids:['champagne-caped-frock','burgundy-baby-frock','magenta-sister-frocks','navy-floral-frock'],bridal:['sage-lehenga','peach-anarkali','emerald-velvet-lehenga','blush-brocade-lehenga'],everyday:['ikat-kurta-set','grey-embroidered-set','olive-brocade-blouse','mauve-embroidered-suit']};
+const ROWS=[['bridal','Bridal & Festive','Lehengas, anarkalis and handwork gowns for every celebration.'],['kids','Kids','Frocks, gowns and twinning sets for little ones.'],['everyday','Everyday','Kurta sets, blouses and suits for daily wear.']];
+document.getElementById('rows').innerHTML=ROWS.map(([k,name,line])=>{const L='h-'+k;lists[L]=HOME[k].map(id=>items.find(i=>i[0]===id));return `<section class="cat" aria-label="${name}">${lists[L].map((i,n)=>`<button class="ti" type="button" data-list="${L}" data-n="${n}"><img src="img/${i[0]}.jpg" alt="${i[1]}" loading="lazy"></button>`).join('')}<div class="panel"><h2>${name}</h2><p>${line}</p><a class="pill" href="#collection" data-filter="${k}">Shop now</a></div></section>`}).join('');
+lists.work=DETAILS;
+document.getElementById('mosaic').innerHTML=DETAILS.map((d,n)=>`<button class="wt rv" style="--d:${(n%3)*.12}s" type="button" data-list="work" data-n="${n}"><span class="fr"><span class="in"><img src="img/${d[0]}.jpg" alt="${d[1]}" loading="lazy"></span></span><span class="t">${d[1]}</span><span class="d">${d[2]}</span></button>`).join('');
+document.getElementById('work').innerHTML=WORK.map((w,n)=>`<div class="card rv" style="--d:${(n%3)*.12}s"><span class="arch"><img src="img/${w[0]}.jpg" alt="${w[1]}" loading="lazy"></span><span class="t">${w[1]}</span><span class="d">${w[2]}</span></div>`).join('');
+const chips=document.getElementById('chips'),grid=document.getElementById('grid');
+let filter='all';
+chips.innerHTML=TABS.map(k=>[k,CATS[k]]).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k==='all'}">${v}</button>`).join('');
+function render(){
+  lists.all=items.filter(i=>filter==='all'||i[3].includes(filter));
+  grid.innerHTML=lists.all.map((i,k)=>`<button class="pc rv" style="--d:${(k%4)*.08}s" type="button" data-list="all" data-n="${k}"><span class="fr"><span class="in"><img src="img/${i[0]}.jpg" alt="${i[1]}" loading="lazy"></span></span><span class="t">${i[1]}</span><span class="c">${i[3].map(c=>CATS[c]).join(' · ')}</span></button>`).join('')||'<p class="empty">No designs here yet.</p>';
+  reveal(grid);
+}
+function setFilter(k){filter=CATS[k]&&k!=='work'?k:'all';chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===filter));render()}
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setFilter(b.dataset.k)});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-filter]');if(a)setFilter(a.dataset.filter)});
+render();
+/* lightbox */
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbt=document.getElementById('lbt'),lbd=document.getElementById('lbd'),lbc=document.getElementById('lbc'),lba=document.getElementById('lba');
+let cur=0,curList=[],last=null;
+function show(n){cur=(n+curList.length)%curList.length;const i=curList[cur];lbi.src=`img/${i[0]}.jpg`;lbi.alt=i[1];lbt.textContent=i[1];lbd.textContent=i[2];lbc.textContent=i[3].map(c=>CATS[c]).join(' · ');lba.href=WA+encodeURIComponent(i[3][0]==='work'?`Hi Dreams Boutique, I saw the ${i[1].toLowerCase()} on your website. I'd like something similar.`:`Hi Dreams Boutique, I'm interested in the ${i[1]}. Could you share the price and details?`)}
+function openLb(list,n){last=document.activeElement;curList=lists[list];show(n);lb.classList.add('open');document.body.style.overflow='hidden';document.getElementById('lbx').focus()}
+function closeLb(){lb.classList.remove('open');document.body.style.overflow='';if(last)last.focus()}
+document.addEventListener('click',e=>{const c=e.target.closest('button.card,button.wt,button.ti,button.pc');if(c)openLb(c.dataset.list,+c.dataset.n)});
+document.getElementById('lbx').onclick=closeLb;
+document.getElementById('lbp').onclick=()=>show(cur-1);
+document.getElementById('lbn').onclick=()=>show(cur+1);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+/* enquiry form -> WhatsApp message */
+const $=id=>document.getElementById(id);
+$('q-design').insertAdjacentHTML('beforeend',items.map(i=>`<option>${i[1]}</option>`).join(''));
+function fmtDate(v){if(!v)return'';const[y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
+/* Optional: fill these in to upload reference photos to your own Cloudinary account (unsigned upload preset).
+   The photos then go to WhatsApp as links in the same message, straight to the boutique number, with no share menu. */
+const PHOTO_UPLOAD={cloud:'',preset:''};
+let FORCE_LINK=false;
+function shareOK(){try{return !!(REFS.length&&navigator.canShare&&navigator.canShare({files:REFS.map(r=>r.file)}))}catch(e){return false}}
+function photoMode(){if(!REFS.length)return 'none';if(FORCE_LINK)return 'text';if(PHOTO_UPLOAD.cloud&&PHOTO_UPLOAD.preset)return 'upload';if(shareOK())return 'share';return 'text'}
+let MAT='';
+const REFS=[];
+function drawRefs(){FORCE_LINK=false;const full=REFS.length>=2;$('drop').classList.toggle('full',full);$('q-ref').disabled=full;$('ref-s').textContent=full?'2 of 2 photos added. Remove one to add another.':'A design you like, a sketch or a picture of your fabric. Up to 2 photos.';$('thumbs').innerHTML=REFS.map((r,k)=>`<div class="th"><img src="${r.url}" alt="Reference photo ${k+1}"><button type="button" data-k="${k}" aria-label="Remove reference photo ${k+1}">×</button></div>`).join('');upd()}
+function addRefs(files){for(const f of files){if(REFS.length>=2)break;if(!f.type.startsWith('image/'))continue;REFS.push({url:URL.createObjectURL(f),name:f.name,file:f})}drawRefs()}
+const addr=$('addr');
+function needAddr(){return MAT==='own'||(MAT==='boutique'&&$('q-del').value==='Delivery to my address')}
+function layout(){
+  $('cpanel').hidden=MAT!=='own';
+  $('f-del').hidden=MAT!=='boutique';
+  const host=MAT==='own'?$('ahost-own'):$('ahost-del');
+  if(addr.parentNode!==host)host.appendChild(addr);
+  addr.hidden=!needAddr();
+  $('a-title').textContent=MAT==='own'?'Return delivery address':'Delivery address';
+  $('a-hint').textContent=MAT==='own'?'Where we should deliver your outfit after stitching.':'Where we should deliver your finished outfit.';
+}
+function msg(urls){
+  const L=['Hi Dreams Boutique, I would like to place a custom order.'];
+  const add=(k,v)=>{v=(v||'').trim();if(v)L.push(`${k}: ${v}`)};
+  add('Material',MAT==='own'?'My own material (sending by courier)':MAT==='boutique'?'From the boutique':'');
+  if(MAT==='own'){add('Courier company',$('q-cs').value);add('Tracking number',$('q-tr').value);add('Material sent',$('q-ms').value)}
+  add('Name',$('q-name').value);add('Outfit',$('q-type').value);add('Design',$('q-design').value||'My own idea');add('Occasion',$('q-occ').value);add('Needed by',fmtDate($('q-date').value));add('Age or measurements',$('q-size').value);add('Colour and fabric',$('q-col').value);
+  if(MAT==='boutique')add('Delivery',$('q-del').value);
+  if(needAddr()){
+    const parts=['q-a1','q-a2','q-a3','q-dist'].map(id=>$(id).value.trim()).filter(Boolean);
+    const pin=$('q-pin').value.trim();
+    let a=parts.join(', ');if(pin)a+=(a?', ':'')+'PIN '+pin;
+    add(MAT==='own'?'Return delivery address':'Delivery address',a);add('Landmark',$('q-lm').value);add('Phone',$('q-ph').value);
+  }
+  if(urls&&urls.length)L.push('Reference photos:\n'+urls.join('\n'));
+  else if(REFS.length){const n=REFS.length,w=n>1?n+' photos':'1 photo',mode=photoMode();add('Reference photos',mode==='share'?w+' attached':mode==='upload'?w+', links added when sent':w+', attaching '+(n>1?'them':'it')+' in this chat')}
+  add('Notes',$('q-note').value);
+  return L.join('\n');
+}
+function upd(){layout();
+  const mode=photoMode(),info=$('refinfo');
+  info.hidden=mode==='none';
+  info.textContent=mode==='share'?'Your photos will be sent together with this message. When you tap Send on WhatsApp, choose WhatsApp and then the Dreams Boutique chat.':mode==='upload'?'Your photos will be uploaded and added to this message as links when you tap Send on WhatsApp.':'This browser can\'t send photos through a link. WhatsApp will open with your message; tap the attach icon in the chat to add your photos.';
+  if(mode==='none')$('refstat').hidden=true;
+  const m=msg();$('q-prev').textContent=m;$('q-send').href=WA+encodeURIComponent(m)}
+function check(){
+  const bad=[];
+  document.querySelectorAll('#enq [aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'));
+  if(!MAT){$('e-mat').hidden=false;return [{el:document.querySelector('.mc'),name:'material'}]}
+  if(needAddr()){
+    const req=[['q-ph','phone number',v=>v.replace(/\D/g,'').length>=10],['q-a1','house or building',v=>v],['q-a2','street or area',v=>v],['q-a3','town or city',v=>v],['q-pin','6-digit PIN code',v=>/^\d{6}$/.test(v)]];
+    req.forEach(([id,name,ok])=>{const el=$(id);if(!ok(el.value.trim())){el.setAttribute('aria-invalid','true');bad.push({el,name})}});
+  }
+  return bad;
+}
+document.querySelectorAll('.mc').forEach(b=>b.addEventListener('click',()=>{
+  MAT=b.dataset.mat;
+  document.querySelectorAll('.mc').forEach(x=>x.setAttribute('aria-checked',x===b));
+  $('e-mat').hidden=true;$('e-send').hidden=true;
+  upd();
+  if(MAT==='own')$('cpanel').scrollIntoView({behavior:CALM?'auto':'smooth',block:'start'});
+}));
+$('q-ref').addEventListener('change',e=>{addRefs(e.target.files);e.target.value=''});
+$('thumbs').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const r=REFS.splice(+b.dataset.k,1)[0];if(r)URL.revokeObjectURL(r.url);drawRefs()});
+{const d=$('drop');['dragenter','dragover'].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();d.classList.add('over')}));['dragleave','drop'].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();d.classList.remove('over')}));d.addEventListener('drop',e=>addRefs(e.dataTransfer.files))}
+$('q-pin').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6)});
+function stat(t,warn){const st=$('refstat');st.textContent=t;st.classList.toggle('warn',!!warn);st.hidden=false}
+$('q-send').addEventListener('click',async e=>{
+  const bad=check();
+  if(bad.length){
+    e.preventDefault();
+    const box=$('e-send');
+    box.textContent=MAT?'Please fill in: '+bad.map(b=>b.name).join(', ')+'.':'Please choose where the material comes from: your own or from the boutique.';
+    box.hidden=false;
+    (MAT?bad[0].el:$('mat')).scrollIntoView({behavior:CALM?'auto':'smooth',block:'center'});
+    if(MAT)bad[0].el.focus({preventScroll:true});
+    return;
+  }
+  $('e-send').hidden=true;
+  const mode=photoMode();
+  if(mode==='none'||mode==='text')return;
+  e.preventDefault();
+  if(mode==='share'){
+    try{await navigator.share({files:REFS.map(r=>r.file),text:msg()});stat('Shared. Check that your enquiry and photos arrived in the Dreams Boutique chat.')}
+    catch(err){if(err&&err.name==='AbortError')return;FORCE_LINK=true;upd();stat('Photos could not be shared from this page. Tap Send on WhatsApp again to send your message, then attach the photos in the chat.',true)}
+    return;
+  }
+  stat('Uploading your photos…');
+  try{
+    const urls=[];
+    for(const r of REFS){const fd=new FormData();fd.append('file',r.file);fd.append('upload_preset',PHOTO_UPLOAD.preset);fd.append('folder','dreams-enquiries');
+      const res=await fetch('https://api.cloudinary.com/v1_1/'+encodeURIComponent(PHOTO_UPLOAD.cloud)+'/image/upload',{method:'POST',body:fd});const j=await res.json();
+      if(!j.secure_url||!/^https:\/\//.test(j.secure_url))throw new Error('upload failed');urls.push(j.secure_url)}
+    stat('Opening WhatsApp…');
+    location.href=WA+encodeURIComponent(msg(urls));
+  }catch(err){FORCE_LINK=true;upd();stat('Photos could not be uploaded. Tap Send on WhatsApp again to send your message, then attach the photos in the chat.',true)}
+});
+$('enq').addEventListener('input',upd);$('enq').addEventListener('change',upd);$('enq').addEventListener('submit',e=>e.preventDefault());
+upd();
+/* banner slideshow */
+{const sl=[...document.querySelectorAll('#slides .sld')],dots=document.getElementById('dots'),ban=document.querySelector('.ban');
+const DUR=6000,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=0,tm=null;
+dots.innerHTML=sl.map((f,k)=>`<button type="button" aria-label="Show slide ${k+1}: ${f.querySelector('figcaption').textContent}"><i></i></button>`).join('');
+const db=[...dots.children];
+function go(n){cur=(n+sl.length)%sl.length;sl.forEach((f,k)=>{f.classList.toggle('on',k===cur);f.setAttribute('aria-hidden',k!==cur)});db.forEach((b,k)=>{b.classList.remove('on');b.classList.toggle('done',k<cur);b.setAttribute('aria-current',k===cur)});void dots.offsetWidth;db[cur].style.setProperty('--dur',DUR+'ms');db[cur].classList.add('on');start()}
+function start(){clearTimeout(tm);if(!still&&!document.hidden)tm=setTimeout(()=>go(cur+1),DUR)}
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(db.indexOf(b))});
+document.addEventListener('visibilitychange',start);
+let x0=null;ban.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});ban.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>45)go(cur+(dx<0?1:-1));x0=null});
+go(0);}
+/* gentle reveal as sections come into view */
+reveal(document);
+/* collection dropdown */
+{const dd=document.getElementById('dd'),bt=dd.querySelector('.ddb');
+const set=o=>{dd.classList.toggle('open',o);bt.setAttribute('aria-expanded',o)};
+bt.addEventListener('click',e=>{e.stopPropagation();set(!dd.classList.contains('open'))});
+dd.querySelectorAll('.ddm a').forEach(a=>a.addEventListener('click',()=>{set(false);a.blur()}));
+document.addEventListener('click',e=>{if(!dd.contains(e.target))set(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dd.classList.contains('open')){set(false);bt.focus()}});}
+/* pages on the hash */
+const PAGES={home:'Dreams Boutique',collection:'Our collection · Dreams Boutique',about:'Our story · Dreams Boutique','custom-orders':'Custom orders · Dreams Boutique',contact:'Contact · Dreams Boutique'};
+const views=[...document.querySelectorAll('.view')],navLinks=[...document.querySelectorAll('.links > a')],ddBtn=document.querySelector('.ddb');
+function route(){
+  let v=location.hash.slice(1);if(!PAGES[v])v='home';
+  views.forEach(el=>{el.hidden=el.dataset.view!==v});
+  navLinks.forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(v==='collection')ddBtn.setAttribute('aria-current','page');else ddBtn.removeAttribute('aria-current');
+  document.title=PAGES[v];
+  if(lb.classList.contains('open'))closeLb();
+  window.scrollTo({top:0,left:0,behavior:'instant'});
+}
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
