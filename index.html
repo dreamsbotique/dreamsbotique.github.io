@@ -225,7 +225,7 @@ p{margin:0}img{max-width:100%;display:block}a{color:inherit}b,strong{font-weight
   .slides{position:absolute;inset:0}
   .sld{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.4s ease}
   .sld.on{opacity:1}
-  .sld img{width:100%;height:100%;object-fit:cover;object-position:72% center;transform:scale(1.1);transition:transform 7.5s cubic-bezier(.2,.6,.3,1)}
+  .sld img{width:100%;height:100%;color:transparent;font-size:0;object-fit:cover;object-position:72% center;transform:scale(1.1);transition:transform 7.5s cubic-bezier(.2,.6,.3,1)}
   .sld.on img{transform:scale(1)}
   .veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(250,248,242,.86) 0%,rgba(250,248,242,.66) 34%,rgba(250,248,242,.1) 58%,rgba(250,248,242,0) 70%)}
   .ban .wrap{position:relative;width:100%;padding:clamp(48px,7vw,96px) max(5vw,16px) clamp(80px,9vw,120px)}
@@ -1024,7 +1024,7 @@ const DUR=6000,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let cur=0,tm=null;
 dots.innerHTML=sl.map((f,k)=>`<button type="button" aria-label="Show slide ${k+1}: ${f.querySelector('img').alt}"><i></i></button>`).join('');
 const db=[...dots.children];
-function go(n){cur=(n+sl.length)%sl.length;sl.forEach((f,k)=>{f.classList.toggle('on',k===cur);f.setAttribute('aria-hidden',k!==cur)});db.forEach((b,k)=>{b.classList.remove('on');b.classList.toggle('done',k<cur);b.setAttribute('aria-current',k===cur)});void dots.offsetWidth;db[cur].style.setProperty('--dur',DUR+'ms');db[cur].classList.add('on');start()}
+function go(n){cur=(n+sl.length)%sl.length;sl[(cur+1)%sl.length].querySelector('img').loading='eager';sl.forEach((f,k)=>{f.classList.toggle('on',k===cur);f.setAttribute('aria-hidden',k!==cur)});db.forEach((b,k)=>{b.classList.remove('on');b.classList.toggle('done',k<cur);b.setAttribute('aria-current',k===cur)});void dots.offsetWidth;db[cur].style.setProperty('--dur',DUR+'ms');db[cur].classList.add('on');start()}
 function start(){clearTimeout(tm);if(!still&&!document.hidden)tm=setTimeout(()=>go(cur+1),DUR)}
 dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(db.indexOf(b))});
 document.addEventListener('visibilitychange',start);
