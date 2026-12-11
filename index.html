@@ -526,26 +526,14 @@ form [hidden]{display:none!important}
 .addr h4,.ahint{grid-column:1/-1;margin:0}
 .ahint{color:var(--mute);font-size:15px;margin-top:-8px}
 input[aria-invalid=true],select[aria-invalid=true]{border-color:#a3271f}
-.refs .lbl{font-size:14px;color:var(--mute);letter-spacing:.02em}
-#q-ref{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.drop{display:flex;gap:16px;align-items:center;padding:18px 20px;min-height:76px;border:1px dashed var(--gold);background:var(--bg);cursor:pointer;transition:background .2s,border-color .2s}
-.drop:hover,.drop.over{background:#fff8ec;border-style:solid}
-.drop svg{flex:none;width:32px;height:32px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.drop b{display:block;font:500 21px/1.15 "Cormorant Garamond",serif}
-.drop small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
-.drop.full{opacity:.55;cursor:default;border-style:dashed;background:var(--bg)}
-.thumbs{display:flex;flex-wrap:wrap;gap:12px}
-.thumbs:empty{display:none}
-.th{position:relative;width:96px;height:96px;border:1px solid var(--gold);padding:3px;background:var(--card)}
-.th img{width:100%;height:100%;object-fit:cover}
-.th button{position:absolute;top:-10px;right:-10px;width:28px;height:28px;border-radius:50%;border:1px solid var(--gold);background:var(--card);color:var(--ink);font-size:16px;line-height:1;cursor:pointer;display:grid;place-items:center}
-.th button::before{content:"";position:absolute;inset:-8px}
-.drop:has(+#q-ref:focus-visible){outline:2px solid var(--gold);outline-offset:3px}
-.refinfo{background:#fff8ec;border-left:2px solid var(--gold);padding:10px 14px;font-size:14px;color:var(--ink)}
-.refstat{font-size:14px;color:#2f6b3a}
-.refstat.warn{color:#a3271f}
+.send .ghost svg{stroke:var(--gold)}
+.pnote{grid-column:1/-1;display:flex;gap:14px;align-items:flex-start;background:#fff8ec;border-left:2px solid var(--gold);padding:14px 16px;font-size:15px;color:var(--ink)}
+.pnote svg{flex:none;width:26px;height:26px;margin-top:1px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pnote b{font-weight:500}
+.pnote p+p{margin-top:6px;color:var(--mute);font-size:14px}
 @media(max-width:620px){.mchoice{grid-template-columns:1fr}}
 @media(max-width:520px){form,.cpanel,.addr{grid-template-columns:1fr}}
+@media(max-width:520px){.send .btn{flex:1 1 100%}}
 </style>
 <div class="view" data-view="custom-orders" hidden>
   <section class="ph"><div class="hero-in">
@@ -594,7 +582,7 @@ input[aria-invalid=true],select[aria-invalid=true]{border-color:#a3271f}
         <div class="cpanel w" id="cpanel" hidden>
           <div class="chead">
             <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-truck"/></svg>
-            <div><h4>Courier details</h4><p>Courier your material to <b>Dreams Boutique, Burj, Trikaripur, Kerala 671310</b>. We'll share the full courier address on WhatsApp when we receive this enquiry. Add a note with your name and WhatsApp number inside the parcel.</p></div>
+            <div><h4>Courier details</h4><p>Courier your material to <b>Dreams Boutique, Burj, Trikaripur, Kerala 671310</b>. We'll send you the full courier address when we receive this enquiry. Add a note with your name and WhatsApp number inside the parcel.</p></div>
           </div>
           <div class="f"><label for="q-cs">Courier company name</label><input id="q-cs" placeholder="e.g. DTDC, India Post"></div>
           <div class="f"><label for="q-tr">Tracking number, if sent</label><input id="q-tr" placeholder="Optional"></div>
@@ -605,12 +593,6 @@ input[aria-invalid=true],select[aria-invalid=true]{border-color:#a3271f}
         <div class="f"><label for="q-name">Your name</label><input id="q-name" autocomplete="name"></div>
         <div class="f"><label for="q-type">Outfit</label><select id="q-type"><option>Gown</option><option>Bridal or festive set</option><option>Kids' frock</option><option>Mom and mini set</option><option>Everyday set</option><option>Something else</option></select></div>
         <div class="f w"><label for="q-design">Design from the collection</label><select id="q-design"><option value="">My own idea</option></select></div>
-        <div class="f w refs">
-          <span class="lbl" id="ref-l">Reference image (optional)</span>
-          <label class="drop" for="q-ref" id="drop"><svg aria-hidden="true"><use href="#i-img"/></svg><span><b>Add a reference photo</b><small id="ref-s">A design you like, a sketch or a picture of your fabric. Up to 2 photos.</small></span></label>
-          <input id="q-ref" type="file" accept="image/*" multiple aria-labelledby="ref-l">
-          <div class="thumbs" id="thumbs"></div>
-        </div>
         <div class="f"><label for="q-occ">Occasion</label><input id="q-occ" placeholder="Wedding, birthday, engagement"></div>
         <div class="f"><label for="q-date">Needed by</label><input id="q-date" type="date"></div>
         <div class="f"><label for="q-size">Age or measurements</label><input id="q-size" placeholder="e.g. 5 years"></div>
@@ -631,9 +613,8 @@ input[aria-invalid=true],select[aria-invalid=true]{border-color:#a3271f}
         <div class="f w"><label for="q-note">Anything else</label><textarea id="q-note" placeholder="Sleeves, neckline, length, matching sets"></textarea></div>
         <div class="prev" id="q-prev" aria-live="polite"></div>
         <p class="err w" id="e-send" role="alert" hidden></p>
-        <div class="send"><a class="btn" id="q-send" href="https://wa.me/917012047255"><svg width="20" height="20" style="stroke:#e2c58b;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><use href="#i-wa"/></svg>Send on WhatsApp</a><small>Opens WhatsApp with this message ready to send.</small></div>
-        <p class="refinfo w" id="refinfo" hidden></p>
-        <p class="refstat w" id="refstat" role="status" hidden></p>
+        <div class="send"><a class="btn" id="q-send" href="https://wa.me/917012047255"><svg width="20" height="20" style="stroke:#e2c58b;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><use href="#i-wa"/></svg>Send on WhatsApp</a><a class="btn ghost" id="q-mail" href="mailto:fashiondreams.edk@gmail.com"><svg width="20" height="20" style="fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><use href="#i-mail"/></svg>Send via email</a><small>Opens WhatsApp or your email app with this message ready to send.</small></div>
+        <div class="pnote" id="pnote"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-img"/></svg><div><p><b>Have a photo of the design you like?</b> Photos can't be added to this form. After you send your message on WhatsApp, tap the attach button (📎 or +) in the same chat with Dreams Boutique and send the photo there.</p><p>Sending by email? Attach the photo to the email before you send it.</p></div></div>
       </form>
     </div>
   </section>
@@ -831,16 +812,8 @@ document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return
 const $=id=>document.getElementById(id);
 $('q-design').insertAdjacentHTML('beforeend',items.map(i=>`<option>${i[1]}</option>`).join(''));
 function fmtDate(v){if(!v)return'';const[y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
-/* Optional: fill these in to upload reference photos to your own Cloudinary account (unsigned upload preset).
-   The photos then go to WhatsApp as links in the same message, straight to the boutique number, with no share menu. */
-const PHOTO_UPLOAD={cloud:'',preset:''};
-let FORCE_LINK=false;
-function shareOK(){try{return !!(REFS.length&&navigator.canShare&&navigator.canShare({files:REFS.map(r=>r.file)}))}catch(e){return false}}
-function photoMode(){if(!REFS.length)return 'none';if(FORCE_LINK)return 'text';if(PHOTO_UPLOAD.cloud&&PHOTO_UPLOAD.preset)return 'upload';if(shareOK())return 'share';return 'text'}
+const MAIL='mailto:fashiondreams.edk@gmail.com';
 let MAT='';
-const REFS=[];
-function drawRefs(){FORCE_LINK=false;const full=REFS.length>=2;$('drop').classList.toggle('full',full);$('q-ref').disabled=full;$('ref-s').textContent=full?'2 of 2 photos added. Remove one to add another.':'A design you like, a sketch or a picture of your fabric. Up to 2 photos.';$('thumbs').innerHTML=REFS.map((r,k)=>`<div class="th"><img src="${r.url}" alt="Reference photo ${k+1}"><button type="button" data-k="${k}" aria-label="Remove reference photo ${k+1}">×</button></div>`).join('');upd()}
-function addRefs(files){for(const f of files){if(REFS.length>=2)break;if(!f.type.startsWith('image/'))continue;REFS.push({url:URL.createObjectURL(f),name:f.name,file:f})}drawRefs()}
 const addr=$('addr');
 function needAddr(){return MAT==='own'||(MAT==='boutique'&&$('q-del').value==='Delivery to my address')}
 function layout(){
@@ -852,7 +825,7 @@ function layout(){
   $('a-title').textContent=MAT==='own'?'Return delivery address':'Delivery address';
   $('a-hint').textContent=MAT==='own'?'Where we should deliver your outfit after stitching.':'Where we should deliver your finished outfit.';
 }
-function msg(urls){
+function msg(){
   const L=['Hi Dreams Boutique, I would like to place a custom order.'];
   const add=(k,v)=>{v=(v||'').trim();if(v)L.push(`${k}: ${v}`)};
   add('Material',MAT==='own'?'My own material (sending by courier)':MAT==='boutique'?'From the boutique':'');
@@ -865,17 +838,14 @@ function msg(urls){
     let a=parts.join(', ');if(pin)a+=(a?', ':'')+'PIN '+pin;
     add(MAT==='own'?'Return delivery address':'Delivery address',a);add('Landmark',$('q-lm').value);add('Phone',$('q-ph').value);
   }
-  if(urls&&urls.length)L.push('Reference photos:\n'+urls.join('\n'));
-  else if(REFS.length){const n=REFS.length,w=n>1?n+' photos':'1 photo',mode=photoMode();add('Reference photos',mode==='share'?w+' attached':mode==='upload'?w+', links added when sent':w+', attaching '+(n>1?'them':'it')+' in this chat')}
   add('Notes',$('q-note').value);
   return L.join('\n');
 }
 function upd(){layout();
-  const mode=photoMode(),info=$('refinfo');
-  info.hidden=mode==='none';
-  info.textContent=mode==='share'?'Your photos will be sent together with this message. When you tap Send on WhatsApp, choose WhatsApp and then the Dreams Boutique chat.':mode==='upload'?'Your photos will be uploaded and added to this message as links when you tap Send on WhatsApp.':'This browser can\'t send photos through a link. WhatsApp will open with your message; tap the attach icon in the chat to add your photos.';
-  if(mode==='none')$('refstat').hidden=true;
-  const m=msg();$('q-prev').textContent=m;$('q-send').href=WA+encodeURIComponent(m)}
+  const m=msg(),name=$('q-name').value.trim();
+  $('q-prev').textContent=m;
+  $('q-send').href=WA+encodeURIComponent(m);
+  $('q-mail').href=MAIL+'?subject='+encodeURIComponent('Custom order enquiry'+(name?' from '+name:''))+'&body='+encodeURIComponent(m)}
 function check(){
   const bad=[];
   document.querySelectorAll('#enq [aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'));
@@ -893,12 +863,9 @@ document.querySelectorAll('.mc').forEach(b=>b.addEventListener('click',()=>{
   upd();
   if(MAT==='own')$('cpanel').scrollIntoView({behavior:CALM?'auto':'smooth',block:'start'});
 }));
-$('q-ref').addEventListener('change',e=>{addRefs(e.target.files);e.target.value=''});
-$('thumbs').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const r=REFS.splice(+b.dataset.k,1)[0];if(r)URL.revokeObjectURL(r.url);drawRefs()});
-{const d=$('drop');['dragenter','dragover'].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();d.classList.add('over')}));['dragleave','drop'].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();d.classList.remove('over')}));d.addEventListener('drop',e=>addRefs(e.dataTransfer.files))}
 $('q-pin').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6)});
-function stat(t,warn){const st=$('refstat');st.textContent=t;st.classList.toggle('warn',!!warn);st.hidden=false}
-$('q-send').addEventListener('click',async e=>{
+/* both send buttons check the required fields first */
+function guard(e){
   const bad=check();
   if(bad.length){
     e.preventDefault();
@@ -909,25 +876,10 @@ $('q-send').addEventListener('click',async e=>{
     if(MAT)bad[0].el.focus({preventScroll:true});
     return;
   }
-  $('e-send').hidden=true;
-  const mode=photoMode();
-  if(mode==='none'||mode==='text')return;
-  e.preventDefault();
-  if(mode==='share'){
-    try{await navigator.share({files:REFS.map(r=>r.file),text:msg()});stat('Shared. Check that your enquiry and photos arrived in the Dreams Boutique chat.')}
-    catch(err){if(err&&err.name==='AbortError')return;FORCE_LINK=true;upd();stat('Photos could not be shared from this page. Tap Send on WhatsApp again to send your message, then attach the photos in the chat.',true)}
-    return;
-  }
-  stat('Uploading your photos…');
-  try{
-    const urls=[];
-    for(const r of REFS){const fd=new FormData();fd.append('file',r.file);fd.append('upload_preset',PHOTO_UPLOAD.preset);fd.append('folder','dreams-enquiries');
-      const res=await fetch('https://api.cloudinary.com/v1_1/'+encodeURIComponent(PHOTO_UPLOAD.cloud)+'/image/upload',{method:'POST',body:fd});const j=await res.json();
-      if(!j.secure_url||!/^https:\/\//.test(j.secure_url))throw new Error('upload failed');urls.push(j.secure_url)}
-    stat('Opening WhatsApp…');
-    location.href=WA+encodeURIComponent(msg(urls));
-  }catch(err){FORCE_LINK=true;upd();stat('Photos could not be uploaded. Tap Send on WhatsApp again to send your message, then attach the photos in the chat.',true)}
-});
+  $('e-send').hidden=true;upd();
+}
+$('q-send').addEventListener('click',guard);
+$('q-mail').addEventListener('click',guard);
 $('enq').addEventListener('input',upd);$('enq').addEventListener('change',upd);$('enq').addEventListener('submit',e=>e.preventDefault());
 upd();
 /* banner slideshow */
