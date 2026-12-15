@@ -545,7 +545,7 @@ input[aria-invalid=true],select[aria-invalid=true]{border-color:#a3271f}
 @media(max-width:520px){.send .btn{flex:1 1 100%}}
 </style>
 <div class="view" data-view="custom-orders" hidden>
-  <section class="ph"><div class="hero-in">
+  <section class="ph ph-photo"><div class="hero-in">
     <span class="eyebrow">Made to measure</span>
     <h1>Custom orders</h1>
     <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
@@ -860,6 +860,13 @@ form{box-shadow:none;border:1px solid var(--line)}
 .fbar nav i{display:block;width:1px;height:12px;background:#D8C7A0}
 @media(max-width:720px){.fbar .wrap{justify-content:center;text-align:center}}
 /* cards are buttons: keep them top-aligned so the photos line up */
+.ph-photo{position:relative;isolation:isolate;overflow:hidden;background:#111111;min-height:clamp(400px,58vh,580px);display:grid;align-content:center;padding-bottom:clamp(56px,7vw,100px)}
+.ph-photo::before{content:"";position:absolute;inset:0;z-index:-2;background:url(custom-bg.webp) center 38%/cover no-repeat}
+.ph-photo::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 70% 80% at 50% 50%,rgba(17,17,17,.68),rgba(17,17,17,.4))}
+.ph-photo h1{color:#FAF8F2}
+.ph-photo p{color:#EFE8DA}
+.ph-photo .eyebrow{color:#D8C7A0}
+@media(max-width:640px){.ph-photo::after{background:radial-gradient(ellipse 95% 75% at 50% 50%,rgba(17,17,17,.74),rgba(17,17,17,.48))}}
 .rc,.pc,.card,.wt{align-self:start}
 </style>
 <script>
