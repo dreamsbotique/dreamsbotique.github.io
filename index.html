@@ -288,7 +288,12 @@ p{margin:0}img{max-width:100%;display:block}a{color:inherit}b,strong{font-weight
       <div class="feel-pic rv" style="--d:.12s"><img src="feel-special.webp" alt="Rose lace gown with a sheer cape sleeve on a dress form, with the words Made to Make You Feel Special" width="501" height="501" loading="lazy"></div>
     </div>
   </section>
-  <div id="rows"></div>
+  <section class="band soft duo-band" aria-label="Shop kids and everyday">
+    <div class="wrap duo">
+      <a class="duo-t rv" href="#collection" data-filter="kids"><span class="im"><img src="magenta-sister-frocks.jpg" alt="Matching magenta sister frocks with floral handwork in the boutique" loading="lazy"></span><span class="t">Kids</span><span class="go">Shop kids</span></a>
+      <a class="duo-t rv" style="--d:.12s" href="#collection" data-filter="everyday"><span class="im"><img src="ikat-kurta-set.jpg" alt="Ikat kurta and pant set with navy cuffs in the boutique" loading="lazy"></span><span class="t">Everyday</span><span class="go">Shop everyday</span></a>
+    </div>
+  </section>
   <section class="band soft">
     <div class="wrap split fab">
       <div class="rv">
@@ -986,10 +991,7 @@ const CALM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const RIO=(!CALM&&'IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');RIO.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -6% 0px'}):null;
 function reveal(root){if(!RIO)return;root.querySelectorAll('.rv:not([data-rv])').forEach(el=>{el.dataset.rv=1;el.classList.add('pre');RIO.observe(el)})}
 const card=(i,n,list)=>`<button class="card" type="button" data-list="${list}" data-n="${n}"><span class="arch"><img src="${i[0]}.jpg" alt="${i[1]}" loading="lazy"></span><span class="t">${i[1]}</span><span class="d">${i[2]}</span><span class="tag">${CATS[list.startsWith('h-')?list.slice(2):i[3][0]]}</span></button>`;
-const HOME={kids:['champagne-caped-frock','burgundy-baby-frock','magenta-sister-frocks','navy-floral-frock'],bridal:['sage-lehenga','peach-anarkali','emerald-velvet-lehenga','blush-brocade-lehenga'],everyday:['ikat-kurta-set','grey-embroidered-set','olive-brocade-blouse','mauve-embroidered-suit']};
-const ROWS=[['kids','Kids','Frocks, gowns and twinning sets for little ones.'],['everyday','Everyday','Kurta sets, blouses and suits for daily wear.']];
 const rc=(i,n,L)=>`<button class="rc rv" style="--d:${n*.08}s" type="button" data-list="${L}" data-n="${n}"><span class="im"><img src="${i[0]}.jpg" alt="${i[1]}" loading="lazy"></span><span class="t">${i[1]}</span><span class="s">${i[3].map(c=>CATS[c]).join(' · ')}</span></button>`;
-document.getElementById('rows').innerHTML=ROWS.map(([k,name,line],r)=>{const L='h-'+k;lists[L]=HOME[k].map(id=>items.find(i=>i[0]===id));return `<section class="band crow${r%2?'':' soft'}" aria-label="${name}"><div class="wrap"><div class="rhead rv"><div><span class="eyebrow">Shop by category</span><h2>${name}</h2><p>${line}</p></div><a class="btn ghost" href="#collection" data-filter="${k}">Shop now</a></div><div class="row4">${lists[L].map((i,n)=>rc(i,n,L)).join('')}</div></div></section>`}).join('');
 lists.work=DETAILS;
 document.getElementById('mosaic').innerHTML=DETAILS.map((d,n)=>`<button class="wt rv" style="--d:${(n%3)*.12}s" type="button" data-list="work" data-n="${n}"><span class="fr"><span class="in"><img src="${d[0]}.jpg" alt="${d[1]}" loading="lazy"></span></span><span class="t">${d[1]}</span><span class="d">${d[2]}</span></button>`).join('');
 document.getElementById('work').innerHTML=WORK.map((w,n)=>`<div class="card rv" style="--d:${(n%3)*.12}s"><span class="arch"><img src="${w[0]}.jpg" alt="${w[1]}" loading="lazy"></span><span class="t">${w[1]}</span><span class="d">${w[2]}</span></div>`).join('');
