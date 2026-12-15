@@ -283,6 +283,24 @@ p{margin:0}img{max-width:100%;display:block}a{color:inherit}b,strong{font-weight
     <img src="made-for-you.webp" alt="" loading="lazy">
     <div class="wrap"><div class="stx rv"><span class="eyebrow">Made to measure</span><h2>Not just stitched.<br>Made for you.</h2><span class="rule" aria-hidden="true"></span><p>Every outfit is customised piece by piece, from your first message to the final stitch.</p><div class="cta"><a class="btn" href="#custom-orders">Start a custom order</a></div></div></div>
   </section>
+  <section class="band soft">
+    <div class="wrap split fab">
+      <div class="rv">
+        <span class="eyebrow">Churidar materials and fabrics</span>
+        <h2>Fabrics for your dream outfit</h2>
+        <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+        <p class="lead">Choose your fabric at the boutique, from churidar materials to dress fabrics for gowns and festive sets. We'll help you match the colour, texture and handwork to your design, then stitch it to your measure.</p>
+        <ul class="spec">
+          <li><b>Churidar materials</b><span>Ready to stitch to your size</span></li>
+          <li><b>Dress fabrics</b><span>For gowns, frocks and festive sets</span></li>
+          <li><b>Help choosing</b><span>Colours and textures that go together</span></li>
+          <li><b>Stitched to measure</b><span>Your fabric, made into your design</span></li>
+        </ul>
+        <div class="cta"><a class="btn" href="https://wa.me/917012047255?text=Hi%20Dreams%20Boutique%2C%20I%27d%20like%20to%20see%20your%20fabrics%20and%20churidar%20materials.">Ask about fabrics</a></div>
+      </div>
+      <div class="pic rv" style="--d:.12s"><div class="arch"><img src="fabrics.webp" alt="Rolls of embroidered fabric in rose, beige and sage" width="512" height="512" loading="lazy"></div></div>
+    </div>
+  </section>
   <style>
   .svc2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
   .sv{display:flex;gap:22px;align-items:flex-start;padding:clamp(24px,3vw,40px);background:var(--card);border:1px solid var(--gold);box-shadow:inset 0 0 0 6px var(--card),inset 0 0 0 7px var(--line)}
@@ -569,7 +587,8 @@ input[aria-invalid=true],select[aria-invalid=true]{border-color:#a3271f}
 
   <section class="band soft">
     <div class="wrap order">
-      <div class="wts">
+      <div class="wts wts-split">
+        <div>
         <h2>What to send us</h2>
         <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
         <p class="lead">A few details help us understand your outfit from the first message.</p>
@@ -581,6 +600,8 @@ input[aria-invalid=true],select[aria-invalid=true]{border-color:#a3271f}
           <li>Anything special: sleeves, neckline, length, matching sets</li>
           <li>Whether you're bringing your own material, and delivery or pick up</li>
         </ul>
+        </div>
+        <div class="pic rv"><div class="arch"><img src="sewing-tools.webp" alt="Gold scissors, measuring tape, threads and a dress sketch on ivory silk" width="960" height="640" loading="lazy"></div></div>
       </div>
       <form id="enq" novalidate>
         <h3>Order enquiry</h3>
@@ -876,6 +897,15 @@ form{box-shadow:none;border:1px solid var(--line)}
 .ph-coll::before{background-image:url(collection-bg.webp);background-position:center 55%}
 .ph-coll{min-height:clamp(320px,44vh,440px)}
 .ph-coll+.band{padding-top:clamp(28px,4vw,56px)}
+.fab{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.fab .pic{padding:0 0 18px 18px}
+.fab .pic::before{inset:18px 18px 0 0}
+.fab .pic img{aspect-ratio:1/1;height:auto;object-position:50% 50%}
+@media(max-width:780px){.fab{grid-template-columns:1fr}.fab .pic{order:-1}}
+.wts-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.order .wts-split .dl{grid-template-columns:1fr}
+.wts-split .pic img{aspect-ratio:3/2;height:auto;object-position:50% 50%}
+@media(max-width:780px){.wts-split{grid-template-columns:1fr}}
 .ph-story::after,.ph-coll::after,.ph-contact::after{background:radial-gradient(ellipse 72% 82% at 50% 50%,rgba(26,20,15,.8),rgba(26,20,15,.58))}
 @media(max-width:640px){.ph-story::after,.ph-coll::after,.ph-contact::after{background:radial-gradient(ellipse 95% 78% at 50% 50%,rgba(26,20,15,.84),rgba(26,20,15,.62))}}
 .stmt-sketch>img{object-position:62% center}
