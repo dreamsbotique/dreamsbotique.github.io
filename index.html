@@ -428,51 +428,90 @@ p{margin:0}img{max-width:100%;display:block}a{color:inherit}b,strong{font-weight
 @media(max-width:520px){.svc{grid-template-columns:1fr;gap:0}.svc div{padding:14px 0}}
 </style>
 <div class="view" data-view="about" hidden>
-  <section class="ph ph-photo ph-story"><div class="hero-in">
-    <span class="eyebrow">Dreams Boutique</span>
-    <h1>Our story</h1>
-    <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
-    <p>The house of materials: where fabrics, colours and handwork come together into outfits made for one person and one occasion.</p>
-  </div></section>
+<style>
+/* OUR STORY: editorial layout (photo band, overlapping title card, approach, details, signature work, banner) */
+.os-band{height:calc(clamp(300px,32vw,440px) + var(--hh));background:url(our-story-bg.webp) center 52%/cover no-repeat}
+.os-card{position:relative;width:min(880px,calc(100% - 2*max(5vw,16px)));margin:calc(-1*clamp(56px,6vw,88px)) auto 0;background:var(--bg);padding:clamp(30px,4vw,52px) clamp(18px,4vw,56px) 0;text-align:center}
+.os-card h1{font-size:clamp(40px,5.2vw,68px);color:var(--ink)}
+.os-card p{max-width:540px;margin:18px auto 0;color:var(--mute);font-size:clamp(16px,1.3vw,18px);line-height:1.6}
+.os-sec{padding:clamp(56px,7vw,104px) max(5vw,16px) 0}
+.os-in{max-width:1080px;margin-inline:auto}
+.os-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(28px,5vw,80px);align-items:center}
+.os-txt h2{font-size:clamp(30px,3.2vw,42px)}
+.os-txt p{margin:16px 0 0;color:var(--mute);line-height:1.75;max-width:460px}
+.os-img img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 0%}
+.os-h{text-align:center;font-size:clamp(28px,3vw,40px);margin-bottom:clamp(22px,3vw,36px)}
+.os-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.5vw,20px)}
+.od{display:block;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden}
+.od img,.os-it .im img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s ease}
+.od:hover img,.os-it .im:hover img{transform:scale(1.04)}
+.os-rule{max-width:1080px;margin:clamp(56px,7vw,96px) auto 0;border:0;border-top:1px solid var(--line)}
+.os-rule-w{padding-inline:max(5vw,16px)}
+.os-it{text-align:center}
+.os-it .im{display:block;overflow:hidden}
+.os-it .im img{aspect-ratio:16/11;object-position:center 26%}
+.os-it .t{display:block;margin-top:16px;font:400 clamp(20px,1.8vw,24px)/1.15 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
+.os-it .x{display:inline-block;margin-top:8px;padding-bottom:4px;border-bottom:1px solid var(--gold);font:500 11px/1 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-ink);text-decoration:none}
+.os-it .x:hover{color:var(--ink)}
+.os-last{padding-bottom:clamp(64px,8vw,112px)}
+.os-banner{position:relative;display:block;overflow:hidden;min-height:340px;aspect-ratio:3/1;color:var(--ink);text-decoration:none}
+.os-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 46%;transition:transform .8s ease}
+.os-banner:hover img{transform:scale(1.03)}
+@media(min-width:641px){.os-banner img{left:-22%;width:122%;object-position:center 10%}}
+.os-banner .bx{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 4% 24px 58%;background:radial-gradient(ellipse 40% 75% at 79% 50%,rgba(250,248,242,.7),rgba(250,248,242,0) 100%)}
+.os-banner h3{font-size:clamp(28px,3vw,42px)}
+.os-banner p{margin:10px 0 22px;color:var(--mute);font-size:15px;max-width:330px}
+.os-alt{text-align:center;margin-top:20px;font-size:15px;color:var(--mute)}
+.os-alt a{color:var(--gold-ink)}
+@media(max-width:820px){.os-two{grid-template-columns:1fr}.os-txt p{max-width:none}.os-img{order:2}}
+@media(max-width:640px){.os-style{grid-template-columns:1fr;gap:34px;max-width:440px;margin-inline:auto}
+ .od img{aspect-ratio:3/4}
+ .os-banner{aspect-ratio:auto;min-height:440px}.os-banner img{object-position:30% 50%}
+ .os-banner .bx{padding:28px 22px;justify-content:flex-end;background:linear-gradient(180deg,rgba(250,248,242,0) 30%,rgba(250,248,242,.9) 72%)}}
+</style>
+  <section class="os-hero">
+    <div class="os-band" role="img" aria-label="A fashion sketch of a gold gown on a clipboard, with pearls, crystals and scissors"></div>
+    <div class="os-card">
+      <h1>Our story</h1>
+      <p>The house of materials: where fabrics, colours and handwork come together into outfits made for one person and one occasion.</p>
+    </div>
+  </section>
 
-  <section class="band">
-    <div class="wrap ast">
-      <div class="frame rv"><div class="arch"><span class="in"><img src="blush-brocade-lehenga.jpg" alt="Blush and pista brocade lehenga set with a potli bag in the boutique"></span></div></div>
-      <div class="story">
-        <h2 class="rv">The house of materials</h2>
-        <svg class="orn rv" style="--d:.15s" aria-hidden="true"><use href="#orn"/></svg>
-        <p class="rv" style="--d:.2s">Dreams Boutique is the dream of Fousiya Sakeer: a boutique and stitching studio in Burj, Trikaripur where every outfit is customised piece by piece.</p>
-        <p class="rv" style="--d:.3s">Each piece starts with a conversation about the occasion, the shade you love and the fabric that feels right. It is then stitched to your measure and finished with handwork, from pearl and stone to lace and gold.</p>
-        <div class="svc">
-          <div class="rv" style="--d:.35s"><b>Customised stitching</b><span>Gowns, sets and frocks made to measure</span></div>
-          <div class="rv" style="--d:.45s"><b>Churidar materials</b><span>Fabrics and shades to choose from</span></div>
-          <div class="rv" style="--d:.55s"><b>Gift hampers</b><span>Packed with care for every celebration</span></div>
-        </div>
+  <section class="os-sec">
+    <div class="os-in os-two">
+      <div class="os-txt">
+        <h2 class="rv">Our approach</h2>
+        <p class="rv" style="--d:.1s">Dreams Boutique is the dream of Fousiya Sakeer: a boutique and stitching studio in Burj, Trikaripur where every outfit is customised piece by piece.</p>
+        <p class="rv" style="--d:.2s">Each piece starts with a conversation about the occasion, the shade you love and the fabric that feels right. It is then stitched to your measure and finished with handwork, from pearl and stone to lace and gold.</p>
       </div>
+      <div class="os-img rv" style="--d:.15s"><img src="blush-brocade-lehenga.jpg" alt="Blush and pista brocade lehenga set with a potli bag in the boutique" loading="lazy"></div>
     </div>
   </section>
 
-  <section class="band soft">
-    <div class="wrap">
-      <div class="head rv"><h2>Signature work</h2><p>The finishes and styles the boutique is known for.</p></div>
-      <div class="trio work" id="work"></div>
+  <section class="os-sec">
+    <div class="os-in">
+      <h2 class="os-h rv">From the workroom</h2>
+      <div class="os-three" id="mosaic"></div>
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap">
-      <div class="head rv"><h2>From the workroom</h2><p>Real pieces in progress at the boutique. Tap a photo to see it closer.</p></div>
-      <div class="trio" id="mosaic"></div>
+  <div class="os-rule-w"><hr class="os-rule"></div>
+
+  <section class="os-sec">
+    <div class="os-in">
+      <h2 class="os-h rv">Signature work</h2>
+      <div class="os-three os-style" id="work"></div>
     </div>
   </section>
 
-  <section class="band soft made">
-    <div class="wrap">
-      <h2 class="rv">Made for every occasion</h2>
-      <svg class="orn rv" style="--d:.1s" aria-hidden="true"><use href="#orn"/></svg>
-      <p class="lead rv" style="--d:.15s">Customised stitching for every celebration in the family.</p>
-      <ul class="occ"><li class="rv" style="--d:.2s">Kids</li><li class="rv" style="--d:.26s">Brides</li><li class="rv" style="--d:.32s">Engagements</li><li class="rv" style="--d:.38s">Weddings</li><li class="rv" style="--d:.44s">Special occasions</li><li class="rv" style="--d:.5s">Mothers and daughters</li><li class="rv" style="--d:.56s">Everyday wear</li></ul>
-      <div class="cta rv" style="--d:.6s"><a class="btn" href="#custom-orders">Start a custom order</a></div>
+  <section class="os-sec os-last">
+    <div class="os-in">
+      <h2 class="os-h rv">Explore the collection</h2>
+      <a class="os-banner rv" href="#collection">
+        <img src="hero-plum-pearl.webp" alt="Plum mermaid gown with a pearl collar in the boutique" loading="lazy">
+        <span class="bx"><h3>Made for every occasion</h3><p>Kids, brides, engagements, weddings and everyday wear, stitched to your measure.</p><span class="btn">Explore the collection</span></span>
+      </a>
+      <p class="os-alt rv">Have a design in mind? <a href="#custom-orders">Start a custom order</a></p>
     </div>
   </section>
 </div>
@@ -976,7 +1015,7 @@ const DETAILS=[
  ['pearl-beadwork','Pearl and bead work','Pearls, sequins and silver beads on net.'],
  ['bow-collar','A bow collar in the making','A satin bow collar, pinned and ready for stitching.']
 ].map(d=>[d[0],d[1],d[2],['work']]);
-const WORK=[['pink-pearl-gown','Pearl and stone work','Beaded bodices, pearl-latticed sleeves and tassel trims.'],['gold-leaf-handwork','Gold handwork','Leaf motifs, sequin panels and embroidered borders.'],['purple-cape-gown','Net, lace and tulle','Layered skirts, beaded capes and scalloped dupattas.']];
+const WORK=[['pink-pearl-gown','Pearl and stone work','Beaded bodices, pearl-latticed sleeves and tassel trims.','bridal'],['gold-leaf-handwork','Gold handwork','Leaf motifs, sequin panels and embroidered borders.','bridal'],['purple-cape-gown','Net, lace and tulle','Layered skirts, beaded capes and scalloped dupattas.','gowns']];
 const lists={};
 const CALM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const RIO=(!CALM&&'IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');RIO.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -6% 0px'}):null;
@@ -984,8 +1023,8 @@ function reveal(root){if(!RIO)return;root.querySelectorAll('.rv:not([data-rv])')
 const card=(i,n,list)=>`<button class="card" type="button" data-list="${list}" data-n="${n}"><span class="arch"><img src="${i[0]}.jpg" alt="${i[1]}" loading="lazy"></span><span class="t">${i[1]}</span><span class="d">${i[2]}</span><span class="tag">${CATS[list.startsWith('h-')?list.slice(2):i[3][0]]}</span></button>`;
 const rc=(i,n,L)=>`<button class="rc rv" style="--d:${n*.08}s" type="button" data-list="${L}" data-n="${n}"><span class="im"><img src="${i[0]}.jpg" alt="${i[1]}" loading="lazy"></span><span class="t">${i[1]}</span><span class="s">${i[3].map(c=>CATS[c]).join(' · ')}</span></button>`;
 lists.work=DETAILS;
-document.getElementById('mosaic').innerHTML=DETAILS.map((d,n)=>`<button class="wt rv" style="--d:${(n%3)*.12}s" type="button" data-list="work" data-n="${n}"><span class="fr"><span class="in"><img src="${d[0]}.jpg" alt="${d[1]}" loading="lazy"></span></span><span class="t">${d[1]}</span><span class="d">${d[2]}</span></button>`).join('');
-document.getElementById('work').innerHTML=WORK.map((w,n)=>`<div class="card rv" style="--d:${(n%3)*.12}s"><span class="arch"><img src="${w[0]}.jpg" alt="${w[1]}" loading="lazy"></span><span class="t">${w[1]}</span><span class="d">${w[2]}</span></div>`).join('');
+document.getElementById('mosaic').innerHTML=DETAILS.map((d,n)=>`<button class="od rv" style="--d:${n*.12}s" type="button" data-list="work" data-n="${n}" aria-label="See ${d[1]} closer"><img src="${d[0]}.jpg" alt="${d[1]}" loading="lazy"></button>`).join('');
+document.getElementById('work').innerHTML=WORK.map((w,n)=>`<div class="os-it rv" style="--d:${n*.12}s"><a class="im" href="#collection" data-filter="${w[3]}" aria-label="Explore ${w[1]}"><img src="${w[0]}.jpg" alt="${w[1]}" loading="lazy"></a><span class="t">${w[1]}</span><a class="x" href="#collection" data-filter="${w[3]}">Explore</a></div>`).join('');
 const chips=document.getElementById('chips'),grid=document.getElementById('grid');
 let filter='all';
 chips.innerHTML=TABS.map(k=>[k,CATS[k]]).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k==='all'}">${v}</button>`).join('');
@@ -1004,7 +1043,7 @@ let cur=0,curList=[],last=null;
 function show(n){cur=(n+curList.length)%curList.length;const i=curList[cur];lbi.src=`${i[0]}.jpg`;lbi.alt=i[1];lbt.textContent=i[1];lbd.textContent=i[2];lbc.textContent=i[3].map(c=>CATS[c]).join(' · ');lba.href=WA+encodeURIComponent(i[3][0]==='work'?`Hi Dreams Boutique, I saw the ${i[1].toLowerCase()} on your website. I'd like something similar.`:`Hi Dreams Boutique, I'm interested in the ${i[1]}. Could you share the price and details?`)}
 function openLb(list,n){last=document.activeElement;curList=lists[list];show(n);lb.classList.add('open');document.body.style.overflow='hidden';document.getElementById('lbx').focus()}
 function closeLb(){lb.classList.remove('open');document.body.style.overflow='';if(last)last.focus()}
-document.addEventListener('click',e=>{const c=e.target.closest('button.card,button.wt,button.ti,button.pc,button.rc');if(c)openLb(c.dataset.list,+c.dataset.n)});
+document.addEventListener('click',e=>{const c=e.target.closest('button.card,button.wt,button.ti,button.pc,button.rc,button.od');if(c)openLb(c.dataset.list,+c.dataset.n)});
 document.getElementById('lbx').onclick=closeLb;
 document.getElementById('lbp').onclick=()=>show(cur-1);
 document.getElementById('lbn').onclick=()=>show(cur+1);
