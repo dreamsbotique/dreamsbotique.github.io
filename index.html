@@ -87,7 +87,7 @@ p{margin:0}img{max-width:100%;display:block}a{color:inherit}b,strong{font-weight
 @media(max-width:350px){.links a{font-size:13px}}
 </style>
 <header class="nav" id="hdr">
-  <div class="top"><div class="wrap"><span class="hide">Churidar materials, customised stitching, gift hampers · Delivery available</span><span>WhatsApp <a href="https://wa.me/917012047255">+91 70120 47255</a><span class="hide"> · <a href="mailto:fashiondreams.edk@gmail.com">fashiondreams.edk@gmail.com</a></span></span></div></div>
+  <div class="top"><div class="wrap"><span>WhatsApp <a href="https://wa.me/917012047255">+91 70120 47255</a><span class="hide"> · <a href="mailto:fashiondreams.edk@gmail.com">fashiondreams.edk@gmail.com</a></span></span></div></div>
   <div class="wrap">
     <nav class="links" aria-label="Pages">
       <div class="dd" id="dd">
@@ -935,18 +935,19 @@ form{box-shadow:none;border:1px solid var(--line)}
 <style>
 /* header: transparent over the photo, white once the page scrolls */
 :root{--hh:158px;--tb:38px}
-.nav{position:fixed;top:0;left:0;right:0;z-index:30;background:rgba(255,255,255,0);backdrop-filter:none;border-bottom:1px solid rgba(250,248,242,.22);transition:background-color .35s ease,border-color .35s ease,box-shadow .35s ease,transform .35s ease}
+.nav{position:fixed;top:0;left:0;right:0;z-index:30;background:rgba(255,255,255,0);backdrop-filter:none;border-bottom:0;transition:background-color .35s ease,box-shadow .35s ease,transform .35s ease}
 .nav::before{content:"";position:absolute;inset:0 0 -48px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(17,17,17,.62) 0%,rgba(17,17,17,.34) 62%,rgba(17,17,17,0) 100%);transition:opacity .35s ease}
-.nav .top{background:transparent;border-bottom-color:rgba(250,248,242,.2);transition:border-color .35s ease}
+.nav .top{background:transparent;border-bottom:0}
+.nav .top .wrap{justify-content:flex-end}
+@media(max-width:640px){.nav .top .wrap{justify-content:center}}
 .nav .top,.nav .top a,.nav .links>a,.nav .ddb,.nav .icons a{transition:color .35s ease,background-color .2s ease}
 .nav .wm{transition:filter .35s ease}
 .nav:not(.solid) .top,.nav:not(.solid) .top a,.nav:not(.solid) .links>a,.nav:not(.solid) .ddb,.nav:not(.solid) .icons a{color:#FAF8F2;text-shadow:0 1px 12px rgba(0,0,0,.4)}
 .nav:not(.solid) .wm{filter:brightness(0) invert(1) drop-shadow(0 1px 10px rgba(0,0,0,.35))}
 .nav:not(.solid) .icons a:hover{background:rgba(250,248,242,.14)}
 .nav:not(.solid) .links>a:hover,.nav:not(.solid) .ddb:hover{border-color:#D8C7A0}
-.nav.solid{background:#fff;border-bottom-color:var(--line);box-shadow:0 12px 30px -24px rgba(60,40,15,.5);transform:translateY(calc(-1 * var(--tb)))}
+.nav.solid{background:#fff;box-shadow:0 12px 30px -24px rgba(60,40,15,.5);transform:translateY(calc(-1 * var(--tb)))}
 .nav.solid::before{opacity:0}
-.nav.solid .top{border-bottom-color:var(--line)}
 /* the first photo of each page runs up behind the header */
 .ban{padding-top:var(--hh);min-height:calc(min(80svh,720px) + var(--hh))}
 .ph.ph-photo{padding-top:calc(clamp(56px,7vw,100px) + var(--hh));min-height:calc(clamp(400px,58vh,580px) + var(--hh))}
