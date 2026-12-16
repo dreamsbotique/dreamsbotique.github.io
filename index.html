@@ -54,9 +54,6 @@ p{margin:0}img{max-width:100%;display:block}a{color:inherit}b,strong{font-weight
 </svg>
 
 <style>
-.top{background:var(--soft);border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
-.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding:8px max(5vw,16px)}
-.top a{text-decoration:none;color:var(--ink);white-space:nowrap}
 .nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,#fff 94%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav>.wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:2px 24px;padding:10px max(5vw,16px) 2px}
 .links{grid-column:1/-1;grid-row:2;display:flex;flex-wrap:nowrap;justify-content:center;gap:0 40px;white-space:nowrap}
@@ -79,15 +76,10 @@ p{margin:0}img{max-width:100%;display:block}a{color:inherit}b,strong{font-weight
 @media(max-width:640px){.ddb{font-size:14px;letter-spacing:0;gap:5px}.ddm{left:0;transform:translateY(10px)}.dd.open .ddm{transform:translateY(2px)}}
 .brand{grid-column:2;grid-row:1;display:flex;justify-content:center;text-decoration:none}
 .brand .wm{height:52px;width:auto;display:block}
-.icons{grid-column:3;grid-row:1;justify-self:end;display:flex;gap:4px}
-.icons a{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--ink)}
-.icons a:hover{background:var(--soft)}
-.icons svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:640px){.brand .wm{height:42px}.links{justify-content:space-between;gap:0 8px}.links a{font-size:14px;letter-spacing:0}.icons .opt{display:none}.top .wrap{justify-content:center}.top .hide{display:none}}
+@media(max-width:640px){.brand .wm{height:42px}.links{justify-content:space-between;gap:0 8px}.links a{font-size:14px;letter-spacing:0}}
 @media(max-width:350px){.links a{font-size:13px}}
 </style>
 <header class="nav" id="hdr">
-  <div class="top"><div class="wrap"><span>WhatsApp <a href="https://wa.me/917012047255">+91 70120 47255</a><span class="hide"> · <a href="mailto:fashiondreams.edk@gmail.com">fashiondreams.edk@gmail.com</a></span></span></div></div>
   <div class="wrap">
     <nav class="links" aria-label="Pages">
       <div class="dd" id="dd">
@@ -106,11 +98,6 @@ p{margin:0}img{max-width:100%;display:block}a{color:inherit}b,strong{font-weight
       <a href="#contact">Contact</a>
     </nav>
     <a class="brand" href="#home" aria-label="Dreams Boutique home"><img class="wm" src="wordmark.svg" alt="Dreams Boutique" width="190" height="52"></a>
-    <div class="icons">
-      <a href="https://wa.me/917012047255" aria-label="WhatsApp Dreams Boutique"><svg><use href="#i-wa"/></svg></a>
-      <a class="opt" href="tel:+919656572011" aria-label="Call Dreams Boutique"><svg><use href="#i-phone"/></svg></a>
-      <a href="https://www.instagram.com/dreams__botique/" aria-label="Dreams Boutique on Instagram"><svg><use href="#i-ig"/></svg></a>
-    </div>
   </div>
 </header>
 
@@ -783,8 +770,6 @@ h2{font-size:clamp(30px,3.6vw,46px)}
 .btn.ghost:hover::after{border-left-color:rgba(250,248,242,.3)}
 .lnk{font:500 11.5px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase}
 /* top strip and navigation */
-.top{font-size:11px;letter-spacing:.16em;text-transform:uppercase}
-.top a[href^=mailto]{text-transform:none;letter-spacing:.04em}
 .links a,.ddb{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:400}
 .links a[aria-current=page],.ddb[aria-current=page]{border-bottom:1px solid var(--ink)}
 .links .ddm a{font-size:12px;letter-spacing:.16em;text-transform:uppercase}
@@ -934,19 +919,16 @@ form{box-shadow:none;border:1px solid var(--line)}
 </style>
 <style>
 /* header: transparent over the photo, white once the page scrolls */
-:root{--hh:158px;--tb:38px}
-.nav{position:fixed;top:0;left:0;right:0;z-index:30;background:rgba(255,255,255,0);backdrop-filter:none;border-bottom:0;transition:background-color .35s ease,box-shadow .35s ease,transform .35s ease}
+:root{--hh:120px}
+.nav>.wrap{padding-top:16px}
+.nav{position:fixed;top:0;left:0;right:0;z-index:30;background:rgba(255,255,255,0);backdrop-filter:none;border-bottom:0;transition:background-color .35s ease,box-shadow .35s ease}
 .nav::before{content:"";position:absolute;inset:0 0 -48px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(17,17,17,.62) 0%,rgba(17,17,17,.34) 62%,rgba(17,17,17,0) 100%);transition:opacity .35s ease}
-.nav .top{background:transparent;border-bottom:0}
-.nav .top .wrap{justify-content:flex-end}
-@media(max-width:640px){.nav .top .wrap{justify-content:center}}
-.nav .top,.nav .top a,.nav .links>a,.nav .ddb,.nav .icons a{transition:color .35s ease,background-color .2s ease}
+.nav .links>a,.nav .ddb{transition:color .35s ease}
 .nav .wm{transition:filter .35s ease}
-.nav:not(.solid) .top,.nav:not(.solid) .top a,.nav:not(.solid) .links>a,.nav:not(.solid) .ddb,.nav:not(.solid) .icons a{color:#FAF8F2;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+.nav:not(.solid) .links>a,.nav:not(.solid) .ddb{color:#FAF8F2;text-shadow:0 1px 12px rgba(0,0,0,.4)}
 .nav:not(.solid) .wm{filter:brightness(0) invert(1) drop-shadow(0 1px 10px rgba(0,0,0,.35))}
-.nav:not(.solid) .icons a:hover{background:rgba(250,248,242,.14)}
 .nav:not(.solid) .links>a:hover,.nav:not(.solid) .ddb:hover{border-color:#D8C7A0}
-.nav.solid{background:#fff;box-shadow:0 12px 30px -24px rgba(60,40,15,.5);transform:translateY(calc(-1 * var(--tb)))}
+.nav.solid{background:#fff;box-shadow:0 12px 30px -24px rgba(60,40,15,.5)}
 .nav.solid::before{opacity:0}
 /* the first photo of each page runs up behind the header */
 .ban{padding-top:var(--hh);min-height:calc(min(80svh,720px) + var(--hh))}
@@ -1127,8 +1109,8 @@ dd.querySelectorAll('.ddm a').forEach(a=>a.addEventListener('click',()=>{set(fal
 document.addEventListener('click',e=>{if(!dd.contains(e.target))set(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dd.classList.contains('open')){set(false);bt.focus()}});}
 /* header: transparent at the top, white once the page scrolls */
-{const hd=document.getElementById('hdr'),tb=hd.querySelector('.top'),R=document.documentElement;
- const size=()=>{R.style.setProperty('--hh',hd.offsetHeight+'px');R.style.setProperty('--tb',tb.offsetHeight+'px')};
+{const hd=document.getElementById('hdr'),R=document.documentElement;
+ const size=()=>R.style.setProperty('--hh',hd.offsetHeight+'px');
  size();if('ResizeObserver' in window)new ResizeObserver(size).observe(hd);else addEventListener('resize',size);
  let on=null;const paint=()=>{const s=scrollY>8;if(s!==on){on=s;hd.classList.toggle('solid',s)}};
  addEventListener('scroll',paint,{passive:true});paint();}
