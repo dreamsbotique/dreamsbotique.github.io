@@ -424,7 +424,7 @@ p{margin:0}img{max-width:100%;display:block}a{color:inherit}b,strong{font-weight
 .rv.pre{opacity:0;transform:translateY(26px)}
 .orn.rv.pre{opacity:0;transform:scaleX(.2)}
 @media(max-width:820px){.ast{grid-template-columns:1fr}.frame{max-width:420px;width:100%;margin-inline:auto}}
-@media(max-width:700px){.trio{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 12px}.wt .t{font-size:20px}.wt .d{font-size:14px}}
+@media(max-width:700px){.trio{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 12px}.trio>:nth-child(3):last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}.wt .t{font-size:20px}.wt .d{font-size:14px}}
 @media(max-width:520px){.svc{grid-template-columns:1fr;gap:0}.svc div{padding:14px 0}}
 </style>
 <div class="view" data-view="about" hidden>
@@ -972,14 +972,11 @@ const items=[
  ['ikat-kurta-set','Ikat kurta and pant set','Ikat print with navy cuff panels and lace edging.',['everyday']]
 ];
 const DETAILS=[
- ['gold-leaf-handwork','Gold leaf handwork','Bugle beads and stones, worked leaf by leaf on navy satin.'],
  ['zardozi-work','Zardozi on zimmichu','Raised zardozi and stone work on soft zimmichu.'],
  ['pearl-beadwork','Pearl and bead work','Pearls, sequins and silver beads on net.'],
- ['pearl-chinnon','Pearls on chinnon','Hand-worked pearl trims on a soft chinnon fabric.'],
- ['bow-collar','A bow collar in the making','A satin bow collar, pinned and ready for stitching.'],
- ['button-threadwork','Covered buttons and thread work','Fine thread embroidery beside a line of covered buttons.']
+ ['bow-collar','A bow collar in the making','A satin bow collar, pinned and ready for stitching.']
 ].map(d=>[d[0],d[1],d[2],['work']]);
-const WORK=[['pink-pearl-gown','Pearl and stone work','Beaded bodices, pearl-latticed sleeves and tassel trims.'],['gold-leaf-handwork','Gold handwork','Leaf motifs, sequin panels and embroidered borders.'],['purple-cape-gown','Net, lace and tulle','Layered skirts, beaded capes and scalloped dupattas.'],['gold-mom-mini','Mom and mini sets','Matching outfits for mothers and daughters.'],['champagne-caped-frock','Kids and baby frocks','Frocks with matching bonnets, booties and belts.'],['grey-embroidered-set','Everyday sets','Kurtas, palazzos, crop tops and shrugs.']];
+const WORK=[['pink-pearl-gown','Pearl and stone work','Beaded bodices, pearl-latticed sleeves and tassel trims.'],['gold-leaf-handwork','Gold handwork','Leaf motifs, sequin panels and embroidered borders.'],['purple-cape-gown','Net, lace and tulle','Layered skirts, beaded capes and scalloped dupattas.']];
 const lists={};
 const CALM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const RIO=(!CALM&&'IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');RIO.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -6% 0px'}):null;
